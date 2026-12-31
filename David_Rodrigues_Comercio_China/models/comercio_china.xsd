@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fonte D2 — documentos comerciais de estrutura variável. David Rodrigues. -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+  <xs:element name="especificacoesProduto">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="especificacao" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="categoria" type="xs:string"/>
+              <xs:element name="atributos">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="atributo" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:simpleContent>
+                          <xs:extension base="xs:string">
+                            <xs:attribute name="nome" type="xs:string" use="required"/>
+                          </xs:extension>
+                        </xs:simpleContent>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="sku" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="certificadosOrigem">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="certificado" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="numeroFatura" type="xs:string"/>
+              <xs:element name="sku" type="xs:string"/>
+              <xs:element name="hs6" type="xs:string"/>
+              <xs:element name="dataEmissao" type="xs:date"/>
+              <xs:element name="dataValidade" type="xs:date"/>
+              <xs:element name="emissor" type="xs:string"/>
+            </xs:sequence>
+            <xs:attribute name="numero" type="xs:string" use="required"/>
+            <xs:attribute name="estado" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:enumeration value="valido"/>
+                  <xs:enumeration value="por_confirmar"/>
+                  <xs:enumeration value="expirado"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="creditosDocumentarios">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="credito" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="numeroContrato" type="xs:string"/>
+              <xs:element name="moeda" type="xs:string"/>
+              <xs:element name="montante" type="xs:decimal"/>
+              <xs:element name="norma" type="xs:string"/>
+              <xs:element name="documentosExigidos">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="documento" type="xs:string" maxOccurs="unbounded"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="numero" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="feirasComerciais">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="feira" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="participacao" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="uscc" type="xs:string"/>
+                    <xs:element name="contactoPt" type="xs:string"/>
+                    <xs:element name="moeda" type="xs:string"/>
+                    <xs:element name="valorIndicativo" type="xs:decimal"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="nome" type="xs:string" use="required"/>
+            <xs:attribute name="edicao" type="xs:string" use="required"/>
+            <xs:attribute name="ano" type="xs:integer" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

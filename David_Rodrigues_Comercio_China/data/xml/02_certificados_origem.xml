@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='utf-8'?>
+<certificadosOrigem>
+  <certificado numero="CO-2026-001" estado="valido">
+    <numeroFatura>INV-2026-001</numeroFatura>
+    <sku>BAT-CELL-280</sku>
+    <hs6>850760</hs6>
+    <dataEmissao>2026-02-15</dataEmissao>
+    <dataValidade>2026-08-15</dataValidade>
+    <emissor>CCPIT</emissor>
+    </certificado>
+  <certificado numero="CO-2026-002" estado="valido">
+    <numeroFatura>INV-2026-002</numeroFatura>
+    <sku>BYD-PACK-LFP</sku>
+    <hs6>850760</hs6>
+    <dataEmissao>2026-02-16</dataEmissao>
+    <dataValidade>2026-08-16</dataValidade>
+    <emissor>CCPIT</emissor>
+    </certificado>
+  <certificado numero="CO-2026-003" estado="valido">
+    <numeroFatura>INV-2026-003</numeroFatura>
+    <sku>TEX-TROUSER-M</sku>
+    <hs6>620342</hs6>
+    <dataEmissao>2026-02-18</dataEmissao>
+    <dataValidade>2026-08-18</dataValidade>
+    <emissor>CCPIT</emissor>
+    </certificado>
+  <certificado numero="CO-2026-003B" estado="valido">
+    <numeroFatura>INV-2026-003</numeroFatura>
+    <sku>TEX-TROUSER-M</sku>
+    <hs6>620342</hs6>
+    <dataEmissao>2026-02-18</dataEmissao>
+    <dataValidade>2026-08-18</dataValidade>
+    <emissor>CCPIT</emissor>
+    </certificado>
+  <certificado numero="CO-2026-004" estado="valido">
+    <numeroFatura>INV-2026-004</numeroFatura>
+    <sku>DJI-MINI-4</sku>
+    <hs6>852589</hs6>
+    <dataEmissao>2026-02-28</dataEmissao>
+    <dataValidade>2026-08-28</dataValidade>
+    <emissor>CCPIT</emissor>
+    </certificado>
+  <certificado numero="CO-2026-005" estado="por_confirmar">
+    <numeroFatura>INV-2026-005</numeroFatura>
+    <sku>VINHO-DOURO-DOC</sku>
+    <hs6>220421</hs6>
+    <dataEmissao>2026-03-01</dataEmissao>
+    <dataValidade>2026-09-01</dataValidade>
+    <emissor>CCPIT</emissor>
+    </certificado>
+  </certificadosOrigem>

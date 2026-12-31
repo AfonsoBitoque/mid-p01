@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>afonso</title>
+  <style>
+    
+@page {
+  size: A4 portrait;
+  margin: 20mm 18mm 18mm 18mm;
+  @top-left {
+    font-family: "Times New Roman", "Liberation Serif", serif;
+    font-size: 8pt;
+    font-style: italic;
+    color: #222;
+    content: string(doctitulo);
+  }
+  @top-right {
+    font-family: "Times New Roman", "Liberation Serif", serif;
+    font-size: 8pt;
+    font-style: italic;
+    color: #222;
+    content: string(docsub);
+  }
+  @bottom-left {
+    font-family: "Times New Roman", "Liberation Serif", serif;
+    font-size: 8pt;
+    content: "Universidade do Algarve, Mestrado em Engenharia Informática, 2026/2027";
+  }
+  @bottom-right {
+    font-family: "Times New Roman", "Liberation Serif", serif;
+    font-size: 9pt;
+    content: counter(page);
+  }
+}
+@page:first {
+  margin: 14mm 16mm 14mm 16mm;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Times New Roman", "Liberation Serif", "Noto Serif CJK SC", serif;
+  font-size: 12pt;
+  line-height: 1.5;
+  color: #000;
+}
+h1 {
+  string-set: doctitulo content();
+  font-size: 13pt;
+  line-height: 1.2;
+  margin: 11pt 0 4pt 0;
+  padding-bottom: 2px;
+  border-bottom: 0.8pt solid #000;
+  page-break-after: avoid;
+  text-transform: uppercase;
+}
+h1.silencio { string-set: none; }
+h2 {
+  font-size: 12pt;
+  margin: 8pt 0 3pt 0;
+  page-break-after: avoid;
+}
+p { margin: 0 0 6pt 0; text-align: justify; }
+p.esquerda { text-align: left; }
+h1.inicio { page-break-before: always; }
+h2.refs { page-break-before: always; }
+ul, ol { margin: 0 0 6pt 18px; padding: 0; }
+li { margin: 0 0 2pt 0; }
+.capa {
+  min-height: 255mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+  page-break-after: always;
+}
+.capa h1 {
+  border: none;
+  text-transform: uppercase;
+  font-size: 15pt;
+  line-height: 1.25;
+  margin: 0;
+  padding: 0;
+}
+.univ { font-size: 13.5pt; font-weight: 700; letter-spacing: 0.3px; }
+.fac { font-size: 11.5pt; font-weight: 700; margin-top: 3px; }
+.dep { font-size: 10.5pt; margin-top: 2px; }
+.sub { font-size: 11.5pt; font-style: italic; margin-top: 10px; line-height: 1.35; }
+.nome { font-size: 13pt; font-weight: 700; margin-top: 8px; }
+.meta { font-size: 11pt; line-height: 1.4; margin-top: 8px; }
+.farro { font-size: 12pt; font-weight: 700; }
+.legenda { font-size: 9pt; font-weight: 700; margin: 7pt 0 2pt 0; page-break-after: avoid; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 7pt 0;
+  font-size: 8pt;
+  line-height: 1.2;
+  page-break-inside: avoid;
+}
+th, td {
+  border-bottom: 0.4pt solid #bbb;
+  padding: 2px 4px;
+  vertical-align: top;
+  text-align: left;
+}
+th { border-bottom: 0.8pt solid #000; background: #f3f3f3; font-weight: 700; }
+table.grosso { border-top: 1pt solid #000; border-bottom: 1pt solid #000; }
+pre {
+  font-family: "Liberation Mono", "Courier New", monospace;
+  font-size: 8pt;
+  line-height: 1.25;
+  background: #fafafa;
+  border: 0.5pt solid #666;
+  padding: 4px 6px;
+  margin: 2pt 0 7pt 0;
+  white-space: pre-wrap;
+  page-break-inside: avoid;
+}
+pre.longo {
+  font-size: 7pt;
+  line-height: 1.15;
+  page-break-inside: auto;
+}
+h3 {
+  font-size: 11.5pt;
+  margin: 7pt 0 2pt 0;
+  page-break-after: avoid;
+}
+code { font-family: "Liberation Mono", "Courier New", monospace; font-size: 8.5pt; }
+a { color: #1a0dab; text-decoration: underline; }
+.toc { margin: 2pt 0 6pt 0; }
+.toc div { display: flex; gap: 8px; font-size: 10.5pt; line-height: 1.35; }
+.nota { font-size: 10pt; }
+.figura { page-break-inside: avoid; margin: 2pt 0 8pt 0; }
+.figura svg { width: 100%; height: auto; display: block; }
+h1.anexo { page-break-before: always; }
+pre.modelo { font-size: 6.7pt; line-height: 1.16; }
+table.modelo { page-break-inside: auto; font-size: 7pt; }
+.qid { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    h1 { string-set: doctitulo "afonso", docsub "Afonso Bitoque, logística e transporte em Portugal"; }
+  </style>
+</head>
+<body>
+
+    <section class="capa">
+      <div>
+        <div class="univ">UNIVERSIDADE DO ALGARVE</div>
+        <div class="fac">FACULDADE DE CIÊNCIAS E TECNOLOGIA</div>
+        <div class="dep">Departamento de Engenharia Eletrónica e Informática</div>
+      </div>
+      <div>
+        <h1 class="silencio">Modelação de fontes de dados heterogéneas no comércio e na logística entre a China e Portugal</h1>
+        <div class="sub">Subtópico de logística e transporte em Portugal. Oito coleções JSON, quatro textos, consultas Q01, Q02 e Q05 a Q12.</div>
+      </div>
+      <div>
+        <div class="nome">AFONSO BITOQUE</div>
+        <div class="meta">79925</div>
+        <div class="meta">Trabalho de grupo com David Rodrigues (79994)</div>
+        <div class="meta">Relatório do Projeto P1 da unidade curricular de<br><b>Modelação e Integração de Dados</b> (14741095)<br>Mestrado em Engenharia Informática</div>
+        <div class="meta">Trabalho efetuado sob a orientação da<br><b>Professora Doutora Paula Cristina Negrão Ventura Martins</b></div>
+      </div>
+      <div class="farro">FARO<br>2026</div>
+    </section>
+    
+    <h1 class="silencio">Declaração, sumário e índice</h1>
+    <p><b>Declaração de autoria.</b> Declaro ser o autor deste trabalho, que é original. Os autores e os trabalhos consultados estão citados no texto e constam das referências. O colega de grupo é responsável pelo subtópico complementar, identificado ao longo do relatório.</p>
+    <p><b>Copyright em nome do autor, Universidade do Algarve.</b> A Universidade reserva para si o direito de arquivar, reproduzir e publicar a obra, e de a divulgar para fins educacionais ou de investigação, com o devido crédito ao autor.</p>
+    <p><b>Sumário.</b> Descrevo o subtópico de logística e transporte em Portugal no Projeto P1. Implemento oito coleções JSON e quatro textos operacionais, ligo-os por contrato e por documento de transporte às oito tabelas e aos quatro XML de comércio na China do David Rodrigues, e apresento as consultas Q01, Q02 e Q05 a Q12, sobre cinco expedições sintéticas. <b>Palavras-chave.</b> Integração de dados, fontes heterogéneas, logística, comércio internacional, SQL, JSON, XML.</p>
+    <p><b>Abstract.</b> This report presents the Portugal logistics and transport subtopic of Project P1. It implements eight JSON collections and four operational texts, links them by contract and transport document to David Rodrigues's eight trade tables and four XML documents for China, and reports queries Q01, Q02 and Q05 to Q12 over five synthetic shipments. <b>Keywords.</b> Data integration, heterogeneous sources, logistics, international trade, SQL, JSON, XML.</p>
+    <h2>Índice</h2>
+    <div class="toc"><div><span>1. Domínio, o meu subtópico e os requisitos</span></div><div><span>2. As cinco expedições</span></div><div><span>3. As minhas duas fontes</span></div><div><span>4. Modelos conceptual, lógico e físico de cada fonte</span></div><div><span>5. O subtópico do David e as chaves de ligação</span></div><div><span>6. Qualidade dos dados do meu lado</span></div><div><span>7. Especificação das consultas</span></div><div><span>8. Consultas de grupo que cruzam a logística</span></div><div><span>9. Execução, contribuição e declaração de uso de IA</span></div><div><span>Referências</span></div><div><span>Anexos</span></div></div>
+    
+    <h1 class="inicio">1. Domínio, o meu subtópico e os requisitos</h1>
+    <p>Este relatório descreve a minha parte do Projeto P1. O grupo estuda o percurso de uma mercadoria entre uma empresa chinesa e uma empresa portuguesa. Eu, Afonso Bitoque, fico com a logística e o transporte em Portugal. O David Rodrigues fica com o comércio na China. Cada um desenha e povoa duas fontes. Eu uso coleções JSON e texto livre. O David usa uma base relacional em terceira forma normal e documentos XML.</p>
+    <p>O meu problema é saber onde está a carga, em que documento de transporte segue, quem a trata e o que correu mal. As partes interessadas deste sistema são o transitário, o transportador, a administração do porto ou do terminal, o armazém e a Autoridade Tributária quando há inspeção. Os portos e terminais, e os armazéns, são dados de referência: o RF03, o RF04 e o RF05 usam-nos, e não há um caso de uso separado para os manter. O sistema do David, com a empresa chinesa, o banco e a CCPIT, não entra neste diagrama. A especificação do sistema integrado é trabalho do P2.</p>
+    <h2>Requisitos funcionais</h2>
+    <p>Estes requisitos descrevem o que o sistema de informação de logística faz. Não são consultas. Filtrar, somar, contar e cruzar fontes está na secção das consultas. O sistema não é implementado neste projeto. O que se implementa são as fontes que estes casos de uso escreveriam.</p>
+    <div class="legenda">Tabela 1. Requisitos funcionais do sistema de logística em Portugal.</div><table class="grosso"><thead><tr><th>Req.</th><th>Funcionalidade</th><th>Quem</th></tr></thead><tbody><tr><td>RF01</td><td>Registar operador logístico, com EORI, tipo e modos</td><td>Transitário</td></tr><tr><td>RF02</td><td>Emitir conhecimento de embarque, marítimo, ferroviário ou guia aérea</td><td>Transitário</td></tr><tr><td>RF03</td><td>Gerir contentor e associá-lo ao conhecimento, ao porto, ao estado e à escala</td><td>Transitário e operador portuário</td></tr><tr><td>RF04</td><td>Registar a escala de um navio num porto ou terminal</td><td>Operador portuário</td></tr><tr><td>RF05</td><td>Registar o percurso terrestre até ao armazém</td><td>Transportador</td></tr><tr><td>RF06</td><td>Registar uma ocorrência operacional em texto livre</td><td>Transitário, operador portuário ou AT</td></tr></tbody></table>
+    <h2>Casos de uso</h2>
+    <p>O diagrama é só deste sistema e tem fronteira. O transitário regista o operador, emite o documento de transporte, gere o contentor e pode registar a ocorrência. O operador portuário gere o contentor, regista a escala e regista a ocorrência quando o texto nasce no porto. O transportador regista o percurso. A Autoridade Tributária regista a ocorrência quando há inspeção. Não há aqui o analista que junta a China e Portugal.</p>
+    <div class="figura"><div class="legenda">Figura 1. Casos de uso do sistema de logística em Portugal. A fronteira delimita o sistema. Cada elipse corresponde a um requisito da Tabela 1. O transitário, o operador portuário e a AT registam a ocorrência.</div>
+    <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg">
+      <rect x="168" y="16" width="424" height="396" fill="none" stroke="#000" stroke-width="1.4"/>
+      <text x="380" y="36" text-anchor="middle" font-size="12" font-weight="700"
+            font-family="Liberation Serif, Times New Roman, serif">Sistema de Logística e Transporte em Portugal</text>
+      <circle cx="62" cy="48" r="11" fill="none" stroke="#000" stroke-width="1.2"/><line x1="62" y1="59" x2="62" y2="88" stroke="#000" stroke-width="1.2"/><line x1="46" y1="72" x2="78" y2="72" stroke="#000" stroke-width="1.2"/><line x1="62" y1="88" x2="48" y2="110" stroke="#000" stroke-width="1.2"/><line x1="62" y1="88" x2="76" y2="110" stroke="#000" stroke-width="1.2"/><text x="62" y="134" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">Transitário</text>
+      <circle cx="62" cy="230" r="11" fill="none" stroke="#000" stroke-width="1.2"/><line x1="62" y1="241" x2="62" y2="270" stroke="#000" stroke-width="1.2"/><line x1="46" y1="254" x2="78" y2="254" stroke="#000" stroke-width="1.2"/><line x1="62" y1="270" x2="48" y2="292" stroke="#000" stroke-width="1.2"/><line x1="62" y1="270" x2="76" y2="292" stroke="#000" stroke-width="1.2"/><text x="62" y="316" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">Operador</text><text x="62" y="329" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">portuário</text>
+      <circle cx="698" cy="70" r="11" fill="none" stroke="#000" stroke-width="1.2"/><line x1="698" y1="81" x2="698" y2="110" stroke="#000" stroke-width="1.2"/><line x1="682" y1="94" x2="714" y2="94" stroke="#000" stroke-width="1.2"/><line x1="698" y1="110" x2="684" y2="132" stroke="#000" stroke-width="1.2"/><line x1="698" y1="110" x2="712" y2="132" stroke="#000" stroke-width="1.2"/><text x="698" y="156" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">Transportador</text>
+      <circle cx="698" cy="250" r="11" fill="none" stroke="#000" stroke-width="1.2"/><line x1="698" y1="261" x2="698" y2="290" stroke="#000" stroke-width="1.2"/><line x1="682" y1="274" x2="714" y2="274" stroke="#000" stroke-width="1.2"/><line x1="698" y1="290" x2="684" y2="312" stroke="#000" stroke-width="1.2"/><line x1="698" y1="290" x2="712" y2="312" stroke="#000" stroke-width="1.2"/><text x="698" y="336" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">Autoridade</text><text x="698" y="349" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">Tributária (AT)</text>
+      <ellipse cx="380" cy="68" rx="148" ry="20" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="380" y="72" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">RF01 Registar operador</text>
+      <ellipse cx="380" cy="122" rx="148" ry="20" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="380" y="126" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">RF02 Emitir conhecimento</text>
+      <ellipse cx="380" cy="176" rx="148" ry="20" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="380" y="180" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">RF03 Gerir contentor</text>
+      <ellipse cx="380" cy="230" rx="148" ry="20" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="380" y="234" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">RF04 Registar escala</text>
+      <ellipse cx="380" cy="284" rx="148" ry="20" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="380" y="288" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">RF05 Registar percurso</text>
+      <ellipse cx="380" cy="338" rx="148" ry="20" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="380" y="342" text-anchor="middle" font-size="11" font-family="Liberation Serif, Times New Roman, serif">RF06 Registar ocorrência</text>
+      <line x1="90" y1="62" x2="232" y2="68" stroke="#000" stroke-width="1.05"/>
+      <line x1="90" y1="78" x2="232" y2="122" stroke="#000" stroke-width="1.05"/>
+      <line x1="90" y1="92" x2="232" y2="176" stroke="#000" stroke-width="1.05"/>
+      <line x1="90" y1="108" x2="232" y2="338" stroke="#000" stroke-width="1.05"/>
+      <line x1="90" y1="248" x2="232" y2="176" stroke="#000" stroke-width="1.05"/>
+      <line x1="90" y1="262" x2="232" y2="230" stroke="#000" stroke-width="1.05"/>
+      <line x1="90" y1="278" x2="232" y2="338" stroke="#000" stroke-width="1.05"/>
+      <line x1="670" y1="100" x2="528" y2="284" stroke="#000" stroke-width="1.05"/>
+      <line x1="670" y1="278" x2="528" y2="338" stroke="#000" stroke-width="1.05"/>
+    </svg>
+    </div>
+
+    <h1>2. As cinco expedições</h1>
+    <p>Toda a amostra cabe em cinco contratos. Quatro mercadorias vêm da China. O vinho do Douro faz o caminho inverso. O número de contrato e o documento de transporte são iguais nos dois lados, e é por aí que as consultas de grupo se encontram.</p>
+    <div class="legenda">Tabela 2. As cinco expedições que ligam os dois subtópicos.</div><table class="grosso"><thead><tr><th>Contrato</th><th>Partes</th><th>Mercadoria</th><th>Documento</th><th>Em Portugal</th></tr></thead><tbody><tr><td>CN-2026-001</td><td>CALB para CALB Portugal</td><td>3 000 células, FOB, 186 000 USD</td><td>COSU6123457</td><td>Sines, com atraso</td></tr><tr><td>CN-2026-002</td><td>BYD para Salvador Caetano</td><td>40 packs, CIF, 340 000 USD</td><td>COSU7700011</td><td>Leixões, sem incidente</td></tr><tr><td>CN-2026-003</td><td>Yiwu para a Varziela</td><td>20 000 calças, FCA, 960 000 CNY</td><td>CIMYIWU2026088</td><td>Entroncamento, inspeção</td></tr><tr><td>CN-2026-004</td><td>DJI para a Worten</td><td>500 drones, CIP, 155 000 USD</td><td>784-12345678</td><td>Lisboa, peso bruto</td></tr><tr><td>CN-2026-005</td><td>Douro para Xangai</td><td>6 000 garrafas, CIF, 48 000 EUR</td><td>MEDU4455667</td><td>Sai de Leixões, frio</td></tr></tbody></table>
+    <p>Setúbal está na coleção de portos e não tem escala nesta amostra. Serve para mostrar que um porto de referência pode existir sem movimentos. O Entroncamento usa o código interno PTENT, que não é um UN/LOCODE oficial. O Luís Simões faz os quilómetros de camião, mas a consulta por transitário agrupa quem está no conhecimento, não quem conduz.</p>
+
+    <h1>3. As minhas duas fontes</h1>
+    <h2>As quatro fontes do grupo</h2><p>O enunciado pede duas fontes heterogéneas por aluno e, no conjunto, pelo menos duas tecnologias de gestão de dados. Há quatro fontes e quatro tecnologias. Nenhuma base aponta por chave estrangeira para a outra. O contrato, o documento de transporte e o EORI são os pontos de encontro.</p><div class="legenda">As quatro fontes, a tecnologia e o aluno responsável.</div><table class="grosso"><thead><tr><th>Fonte</th><th>Aluno</th><th>Tecnologia</th><th>Porquê</th></tr></thead><tbody><tr><td>A1</td><td>Afonso Bitoque</td><td>JSON, coleções no formato MongoDB</td><td>Uma escala traz vários BL e um operador trabalha vários modos.</td></tr><tr><td>A2</td><td>Afonso Bitoque</td><td>Texto livre</td><td>Protesto, diário, telemetria e ofício chegam em prosa.</td></tr><tr><td>D1</td><td>David Rodrigues</td><td>SQL em 3FN, SQLite</td><td>Contrato, fatura e linha têm totais que têm de fechar.</td></tr><tr><td>D2</td><td>David Rodrigues</td><td>XML com XSD</td><td>A ficha técnica muda de atributos conforme o produto.</td></tr></tbody></table>
+    <p>A fonte A1 são oito coleções JSON, na pasta <a href="https://github.com/AfonsoBitoque/mid-p01/tree/main/Afonso_Bitoque_Logistica_Portugal/data/mongodb">data/mongodb</a>. Escolhi documentos porque uma escala traz uma lista de conhecimentos e um operador trabalha vários modos. Esses grupos cabem num array, sem uma tabela de ligação. A guia aérea ficou numa coleção própria. Os campos de um AWB não são os de um conhecimento marítimo, e metê-los na mesma coleção obrigava a deixar metade do documento vazio.</p>
+    <div class="legenda">Tabela 3. Coleções da fonte A1.</div><table class="grosso"><thead><tr><th>Coleção</th><th>Registos</th><th>O que guarda</th></tr></thead><tbody><tr><td>operadores_logisticos</td><td>5</td><td>EORI, tipo, OEA e lista de modos</td></tr><tr><td>portos_terminais</td><td>5</td><td>Sines, Leixões, Setúbal, Entroncamento e aeroporto de Lisboa</td></tr><tr><td>escalas_navios</td><td>3</td><td>Navio, ETA, ETD e lista de conhecimentos</td></tr><tr><td>contentores</td><td>5</td><td>Número ISO, peso em kg, porto, BL e estado</td></tr><tr><td>conhecimentos_embarque</td><td>4</td><td>BL ou CIM, contrato, transitário e portos</td></tr><tr><td>percursos_terrestres</td><td>5</td><td>Camião ou comboio, data, destino e quilómetros</td></tr><tr><td>armazens</td><td>4</td><td>ZILS, Gaia, Entroncamento e entreposto de frio</td></tr><tr><td>cargas_aereas</td><td>1</td><td>Guia aérea, com os dois formatos do identificador</td></tr></tbody></table>
+    <p>As datas desta fonte estão em DD/MM/AAAA. O peso do contentor está em quilogramas. O estado do contentor usa descarregado ou embarcado. O estado entregue aparece na carga aérea. O esquema tipado (<code>$jsonSchema</code>) está em <code>models/mongodb_json_schemas.json</code> e reproduz-se no Anexo A. As consultas leem os ficheiros diretamente.</p>
+    <p>A fonte A2 são quatro textos na pasta <code>data/nao_estruturado</code>. Um protesto, um diário de bordo, um registo de temperatura e um ofício da AT não nascem como tabelas. O script <code>src/extract_unstructured.py</code> relê o texto em cada execução e tira o documento de transporte, os contentores, a data, o local e a gravidade. Não chama nenhum serviço externo. Gravidade alta ou média conta como incidente. Gravidade nenhuma fica registada e não entra nas contagens de alerta.</p>
+    <div class="legenda">Tabela 4. Textos da fonte A2 e o que a extração devolve.</div><table class="grosso"><thead><tr><th>Texto</th><th>Documento</th><th>Gravidade</th><th>Nota de leitura</th></tr></thead><tbody><tr><td>01_protesto_maritimo_sines.txt</td><td>COSU6123457</td><td>alta</td><td>Atraso de 2 dias à chegada</td></tr><tr><td>02_diario_bordo_leixoes.txt</td><td>COSU7700011</td><td>nenhuma</td><td>Descarga sem anomalias</td></tr><tr><td>03_telemetria_frio_vinho.txt</td><td>MEDU4455667</td><td>media</td><td>Pico de 9,2 C no reefer</td></tr><tr><td>04_oficio_at_textil_entroncamento.txt</td><td>CIMYIWU2026088</td><td>alta</td><td>Inspeção física, retenção de 3 dias</td></tr></tbody></table>
+
+    <h1>4. Modelos conceptual, lógico e físico de cada fonte</h1>
+    <p>Cada fonte tem três modelos, e dá para ver a passagem de um para o outro. O conceptual diz que entidades existem e com que cardinalidade, sem escolher tecnologia. O lógico descreve a estrutura na notação dessa fonte. No JSON isso é a árvore do documento, com objetos, arrays, tipos e referências. No texto são as regras de extração. O físico é o que está gravado. Não uso um diagrama entidade-relacionamento para o modelo lógico do JSON nem do texto.</p>
+    <h2>Fonte A1. Coleções JSON</h2>
+    <h3>Modelo conceptual</h3>
+    <p>O operador emite o conhecimento, no papel de transitário, transporta o percurso e trata a carga aérea, no papel de handling. O porto recebe escalas, localiza contentores, é porto de carga ou de descarga quando o código existe na coleção de terminais, e é o destino da carga aérea em Lisboa. A escala lista conhecimentos e movimenta contentores. O contentor pertence a um conhecimento e, no modo marítimo, a uma escala; no ferroviário a escala falta, por isso a cardinalidade do lado da escala é 0..1. O percurso move um contentor e segue o conhecimento. O armazém situa-se num terminal. O conhecimento e a carga aérea são documentos alternativos do contrato: nesta amostra cada contrato tem um, nunca os dois. A carga aérea não inclui contentor.</p>
+    <div class="figura"><div class="legenda">Figura 2. Modelo conceptual da fonte A1. Entidades, verbos e cardinalidades, sem coleções nem tipos JSON. Do lado da escala, a cardinalidade com o contentor é 0..1, porque o contentor ferroviário não tem escala. O conhecimento e a carga aérea são documentos alternativos do mesmo contrato, sem referência direta entre si. Não há associação entre Porto/Terminal e Operador, nem entre Contentor e Carga aérea.</div>
+    <svg viewBox="0 0 920 560" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="920" height="560" fill="#fff"/>
+      <!-- localiza: Porto/Terminal -> Contentor -->
+      <polyline points="145,68 145,34 765,34 765,68" fill="none" stroke="#000"/>
+      <!-- recebe: Porto/Terminal -> Escala -->
+      <line x1="220" y1="90" x2="380" y2="90" stroke="#000"/>
+      <!-- movimenta: Escala -> Contentor -->
+      <line x1="530" y1="90" x2="690" y2="90" stroke="#000"/>
+      <!-- destino aéreo: Porto/Terminal -> Carga aérea -->
+      <line x1="145" y1="112" x2="145" y2="236" stroke="#000"/>
+      <!-- carga/descarga: Porto/Terminal -> Conhecimento -->
+      <polyline points="195,112 195,174 415,174 415,236" fill="none" stroke="#000"/>
+      <!-- lista: Escala -> Conhecimento -->
+      <line x1="485" y1="112" x2="485" y2="236" stroke="#000"/>
+      <!-- inclui: Conhecimento -> Contentor -->
+      <polyline points="530,258 725,258 725,112" fill="none" stroke="#000"/>
+      <!-- trata: Operador -> Carga aérea -->
+      <line x1="145" y1="280" x2="145" y2="404" stroke="#000"/>
+      <!-- emite: Operador -> Conhecimento -->
+      <polyline points="195,404 195,344 415,344 415,280" fill="none" stroke="#000"/>
+      <!-- segue: Conhecimento -> Percurso -->
+      <line x1="455" y1="280" x2="455" y2="404" stroke="#000"/>
+      <!-- move: Contentor -> Percurso -->
+      <polyline points="795,112 795,344 500,344 500,404" fill="none" stroke="#000"/>
+      <!-- transporta: Operador -> Percurso -->
+      <line x1="220" y1="426" x2="380" y2="426" stroke="#000"/>
+      <!-- parte/chega: Percurso -> Armazém -->
+      <line x1="530" y1="426" x2="690" y2="426" stroke="#000"/>
+      <!-- situa-se: Armazém -> Porto/Terminal -->
+      <polyline points="765,448 765,502 28,502 28,90 70,90" fill="none" stroke="#000"/>
+
+      <rect x="70" y="68" width="150" height="44" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="145.0" y="94.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Porto/Terminal</text>
+      <rect x="380" y="68" width="150" height="44" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="455.0" y="94.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Escala</text>
+      <rect x="690" y="68" width="150" height="44" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="765.0" y="94.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Contentor</text>
+      <rect x="70" y="236" width="150" height="44" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="145.0" y="262.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Carga aérea</text>
+      <rect x="380" y="236" width="150" height="44" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="455.0" y="262.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Conhecimento</text>
+      <rect x="70" y="404" width="150" height="44" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="145.0" y="430.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Operador</text>
+      <rect x="380" y="404" width="150" height="44" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="455.0" y="430.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Percurso</text>
+      <rect x="690" y="404" width="150" height="44" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="765.0" y="430.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Armazém</text>
+
+      <text x="455" y="25" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">localiza  1 — 0..N</text>
+      <text x="300" y="81" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">recebe</text>
+      <text x="300" y="104" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">1 — 0..N</text>
+      <text x="610" y="81" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">movimenta</text>
+      <text x="610" y="104" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">0..1 — 0..N</text>
+      <text x="102" y="168" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">destino aéreo</text>
+      <text x="102" y="183" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">1 — 0..N</text>
+      <text x="305" y="166" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">carga/descarga  1 — 0..N</text>
+      <text x="535" y="168" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">lista</text>
+      <text x="535" y="183" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">1 — 0..N</text>
+      <text x="630" y="250" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">inclui  1 — 1..N</text>
+      <text x="102" y="338" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">trata</text>
+      <text x="102" y="353" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">1 — 0..N</text>
+      <text x="305" y="336" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">emite  1 — 0..N</text>
+      <text x="426" y="376" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">segue</text>
+      <text x="426" y="391" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">1 — 0..N</text>
+      <text x="650" y="336" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">move  1 — 0..N</text>
+      <text x="300" y="417" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">transporta</text>
+      <text x="300" y="440" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">1 — 0..N</text>
+      <text x="610" y="417" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">parte/chega</text>
+      <text x="610" y="440" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">N — 0..1</text>
+      <text x="455" y="493" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">situa-se  N — 1</text>
+    </svg>
+    </div>
+    <h3>Modelo lógico</h3>
+    <p>O modelo lógico não é um diagrama entidade-relacionamento. Cada coleção é um array de objetos. A notação abaixo lista, para cada campo real, o nome, o tipo observado no JSON, a obrigatoriedade, o formato e a referência. O ficheiro <code>mongodb_json_schemas.json</code> define um <code>$jsonSchema</code> tipado para cada coleção, validando os campos obrigatórios, os tipos BSON, os domínios fechados (<code>enum</code>) e a opcionalidade de <code>codigo_interno</code>. A chave de <code>armazens</code> é <code>_id</code>. Na carga aérea, <code>numero_awb</code> vale <code>784-12345678</code> e <code>numero_bl_integracao</code> vale <code>AWB78412345678</code>.</p><pre class="longo modelo">operadores_logisticos[]
+  _id: string, obrigatório. chave do documento, OP-LOG-01 a OP-LOG-05.
+  eori: string, obrigatório. EORI com prefixo PT.  → citado por conhecimentos_embarque.eori_transitario, percursos_terrestres.eori_transportador e cargas_aereas.eori_transitario
+  nif: string, obrigatório. nove dígitos.
+  nome: string, obrigatório. nome do operador.
+  tipo: string, obrigatório. Transitário | Transportador rodoviário | Operador ferroviário | Handling aéreo.
+  oea: boolean, obrigatório. true ou false.
+  modos: array&lt;string&gt;, obrigatório. maritimo | rodoviario | ferroviario | aereo.</pre><pre class="longo modelo">portos_terminais[]
+  _id: string, obrigatório. igual a unlocode nesta amostra.  → citado por escalas_navios.porto, contentores.porto, armazens.no e cargas_aereas.aeroporto_destino
+  unlocode: string, obrigatório. PTSIE, PTLEI, PTSET, PTLIS; PTENT é código interno.
+  nome: string, obrigatório. nome do porto, terminal ou aeroporto.
+  tipo: string, obrigatório. maritimo | ferroviario | aereo.
+  autoridade: string, obrigatório. APS, APDL, APSS, Infraestruturas de Portugal, ANA.
+  codigo_interno: boolean, opcional. só existe em PTENT e vale true.  → opcional no $jsonSchema de portos_terminais</pre><pre class="longo modelo">escalas_navios[]
+  _id: string, obrigatório. ESC-014, ESC-021, ESC-030.  → citado por contentores.escala_id
+  navio: string, obrigatório. nome do navio.
+  imo: string, obrigatório. sete dígitos.
+  viagem: string, obrigatório. código da viagem.
+  porto: string, obrigatório. código do terminal.  → portos_terminais.unlocode
+  sentido: string, obrigatório. entrada | saida.
+  eta: string, obrigatório. DD/MM/AAAA.
+  etd: string, obrigatório. DD/MM/AAAA.
+  numeros_bl: array&lt;string&gt;, obrigatório. lista de conhecimentos.  → conhecimentos_embarque.numero_bl</pre><pre class="longo modelo">contentores[]
+  _id: string, obrigatório. igual a numero.
+  numero: string, obrigatório. quatro letras e sete dígitos.  → citado por percursos_terrestres.numero_contentor
+  tipo_iso: string, obrigatório. 45G1 | 22R1.
+  peso_carga_kg: integer, obrigatório. quilogramas.
+  porto: string, obrigatório. terminal português.  → portos_terminais.unlocode
+  numero_bl: string, obrigatório. BL ou carta CIM.  → conhecimentos_embarque.numero_bl
+  estado: string, obrigatório. descarregado | embarcado.
+  escala_id: string | null, obrigatório e nullable. nulo no contentor ferroviário TCKU9988776.  → escalas_navios._id</pre><pre class="longo modelo">conhecimentos_embarque[]
+  _id: string, obrigatório. igual a numero_bl.
+  numero_bl: string, obrigatório. COSU, MEDU ou CIM.  → citado por contentores, escalas, percursos e textos
+  tipo_documento: string, obrigatório. Master BL | CIM/SMGS.
+  sentido: string, obrigatório. entrada | saida.
+  numero_contrato: string, obrigatório. CN-2026-001 a CN-2026-005.  → chave de negócio com o contrato do David, sem chave estrangeira
+  eori_parte_pt: string, obrigatório. EORI da parte portuguesa.
+  nome_parte_pt: string, obrigatório. nome da parte portuguesa.
+  papel_parte_pt: string, obrigatório. consignatario | expedidor.
+  eori_transitario: string, obrigatório. EORI do transitário ou do operador ferroviário.  → operadores_logisticos.eori
+  porto_carga: string, obrigatório. UN/LOCODE; CNSHA, CNNGB e CNYIU não estão em portos_terminais.  → portos_terminais.unlocode só quando o código é português
+  porto_descarga: string, obrigatório. PTSIE, PTLEI, PTENT ou CNSHA no vinho.  → portos_terminais.unlocode só quando o código existe na coleção
+  data_emissao: string, obrigatório. DD/MM/AAAA.
+  incoterm: string, obrigatório. FOB | CIF | FCA.</pre><pre class="longo modelo">percursos_terrestres[]
+  _id: string, obrigatório. PER-001 a PER-005.
+  numero_bl: string, obrigatório. documento do contentor.  → conhecimentos_embarque.numero_bl
+  numero_contentor: string, obrigatório. contentor movido.  → contentores.numero
+  modo: string, obrigatório. rodoviario | ferroviario.
+  origem: string, obrigatório. porto, armazém ou PTVFS.  → PTVFS não existe em portos_terminais; ARM-GAIA-02 existe em armazens._id
+  destino: string, obrigatório. armazém, ou PTLEI no percurso do vinho.  → armazens._id ou portos_terminais.unlocode
+  eori_transportador: string, obrigatório. quem conduz.  → operadores_logisticos.eori
+  data: string, obrigatório. DD/MM/AAAA.
+  km: integer, obrigatório. quilómetros.</pre><pre class="longo modelo">armazens[]
+  _id: string, obrigatório. chave identificadora: ARM-ZILS-01, ARM-GAIA-01, ARM-ENT-01, ARM-GAIA-02.  → citado por percursos_terrestres.origem ou destino
+  nome: string, obrigatório. nome do armazém.
+  tipo: string, obrigatório. entreposto aduaneiro | armazém geral | terminal ferroviário | entreposto frigorífico.
+  no: string, obrigatório. terminal onde o armazém se situa.  → portos_terminais.unlocode
+  capacidade_teu: integer, obrigatório. capacidade em TEU.</pre><pre class="longo modelo">cargas_aereas[]
+  _id: string, obrigatório. igual a numero_awb.
+  numero_awb: string, obrigatório. identificador público com hífen: 784-12345678.  → não é o mesmo campo que numero_bl_integracao
+  numero_bl_integracao: string, obrigatório. forma sem hífen usada na fatura e na declaração: AWB78412345678.  → chave de negócio com o lado do David; duplicação intencional de numero_awb
+  numero_contrato: string, obrigatório. CN-2026-004.  → chave de negócio com o contrato
+  sentido: string, obrigatório. entrada.
+  eori_parte_pt: string, obrigatório. EORI da Worten.
+  nome_parte_pt: string, obrigatório. nome da parte portuguesa.
+  papel_parte_pt: string, obrigatório. consignatario.
+  eori_transitario: string, obrigatório. handling aéreo.  → operadores_logisticos.eori
+  aeroporto_origem: string, obrigatório. CNPVG, que não está em portos_terminais.
+  aeroporto_destino: string, obrigatório. PTLIS.  → portos_terminais.unlocode
+  voo: string, obrigatório. TP864.
+  data_chegada: string, obrigatório. DD/MM/AAAA.
+  peso_bruto_kg: integer, obrigatório. 860 kg brutos.
+  incoterm: string, obrigatório. CIP.
+  estado: string, obrigatório. entregue.</pre><p>Em <code>percursos_terrestres</code>, o percurso PER-004 parte de <code>PTVFS</code>, que representa a fronteira ferroviária de Vilar Formoso — ponto de passagem externo aos terminais geridos na coleção <code>portos_terminais</code>. De igual modo, o aeroporto de origem <code>CNPVG</code> e os portos chineses dos conhecimentos também não pertencem a essa coleção de referência portuguesa.</p>
+    <h3>Modelo físico</h3>
+    <p>O modelo físico é o documento gravado. Seguem três documentos reais. Um documento de cada uma das oito coleções e o esquema estão no Anexo A.</p><p><b>Contentor CSNU1234567</b>, em <code>contentores.json</code>.</p><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;CSNU1234567&quot;,
+  &quot;numero&quot;: &quot;CSNU1234567&quot;,
+  &quot;tipo_iso&quot;: &quot;45G1&quot;,
+  &quot;peso_carga_kg&quot;: 1800,
+  &quot;porto&quot;: &quot;PTSIE&quot;,
+  &quot;numero_bl&quot;: &quot;COSU6123457&quot;,
+  &quot;estado&quot;: &quot;descarregado&quot;,
+  &quot;escala_id&quot;: &quot;ESC-014&quot;
+}</pre><p><b>Conhecimento COSU6123457</b>, em <code>conhecimentos_embarque.json</code>.</p><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;COSU6123457&quot;,
+  &quot;numero_bl&quot;: &quot;COSU6123457&quot;,
+  &quot;tipo_documento&quot;: &quot;Master BL&quot;,
+  &quot;sentido&quot;: &quot;entrada&quot;,
+  &quot;numero_contrato&quot;: &quot;CN-2026-001&quot;,
+  &quot;eori_parte_pt&quot;: &quot;PT517890123&quot;,
+  &quot;nome_parte_pt&quot;: &quot;CALB Portugal, S.A.&quot;,
+  &quot;papel_parte_pt&quot;: &quot;consignatario&quot;,
+  &quot;eori_transitario&quot;: &quot;PT501112223&quot;,
+  &quot;porto_carga&quot;: &quot;CNSHA&quot;,
+  &quot;porto_descarga&quot;: &quot;PTSIE&quot;,
+  &quot;data_emissao&quot;: &quot;20/02/2026&quot;,
+  &quot;incoterm&quot;: &quot;FOB&quot;
+}</pre><p><b>Guia aérea 784-12345678</b>, em <code>cargas_aereas.json</code>. O campo público tem hífen. O campo de integração, <code>AWB78412345678</code>, é o que a fatura chinesa guarda.</p><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;784-12345678&quot;,
+  &quot;numero_awb&quot;: &quot;784-12345678&quot;,
+  &quot;numero_bl_integracao&quot;: &quot;AWB78412345678&quot;,
+  &quot;numero_contrato&quot;: &quot;CN-2026-004&quot;,
+  &quot;sentido&quot;: &quot;entrada&quot;,
+  &quot;eori_parte_pt&quot;: &quot;PT500246810&quot;,
+  &quot;nome_parte_pt&quot;: &quot;Worten - Equipamentos para o Lar, S.A.&quot;,
+  &quot;papel_parte_pt&quot;: &quot;consignatario&quot;,
+  &quot;eori_transitario&quot;: &quot;PT504445556&quot;,
+  &quot;aeroporto_origem&quot;: &quot;CNPVG&quot;,
+  &quot;aeroporto_destino&quot;: &quot;PTLIS&quot;,
+  &quot;voo&quot;: &quot;TP864&quot;,
+  &quot;data_chegada&quot;: &quot;07/03/2026&quot;,
+  &quot;peso_bruto_kg&quot;: 860,
+  &quot;incoterm&quot;: &quot;CIP&quot;,
+  &quot;estado&quot;: &quot;entregue&quot;
+}</pre><p>Rastreabilidade. No conceptual, o Contentor pertence a um Conhecimento e, se houver escala, a uma Escala. No lógico, isso são <code>numero_bl</code> e <code>escala_id</code>, com <code>peso_carga_kg</code> inteiro. No físico, o documento acima tem <code>numero_bl</code> COSU6123457, <code>escala_id</code> ESC-014 e peso 1800. A guia aérea não tem contentor nem <code>numero_bl</code>: tem <code>numero_awb</code> e <code>numero_bl_integracao</code>.</p>
+    <h2>Fonte A2. Texto livre</h2>
+    <h3>Modelo conceptual</h3>
+    <p>Um texto operacional descreve uma ocorrência. A ocorrência tem tipo, data, local e gravidade. Refere um documento de transporte e cita zero ou mais contentores. O documento de transporte e o contentor são entidades distintas: o documento inclui os contentores.</p>
+    <div class="figura"><div class="legenda">Figura 3. Modelo conceptual da fonte A2. A ocorrência tem tipo, data, local e gravidade. O documento de transporte e o contentor são entidades distintas.</div>
+    <svg viewBox="-24 -16 838 252" xmlns="http://www.w3.org/2000/svg">
+      <rect x="-24" y="-16" width="838" height="252" fill="#fff"/>
+      <rect x="16" y="78" width="150" height="52" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="91.0" y="108.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Texto operacional</text>
+      <rect x="230" y="66" width="190" height="76" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="325.0" y="84" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Ocorrência</text><text x="325.0" y="100" text-anchor="middle" font-size="10" font-family="Liberation Serif, Times New Roman, serif">tipo, data, local, gravidade</text>
+      <rect x="520" y="24" width="210" height="52" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="625.0" y="54.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Documento de transporte</text>
+      <rect x="520" y="140" width="210" height="52" fill="#fff" stroke="#000" stroke-width="1.15"/><text x="625.0" y="170.0" text-anchor="middle" font-size="12" font-family="Liberation Serif, Times New Roman, serif">Contentor</text>
+      <line x1="166" y1="104" x2="230" y2="104" stroke="#000"/>
+      <text x="198" y="96" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">descreve 1—1</text>
+      <line x1="420" y1="86" x2="520" y2="50" stroke="#000"/>
+      <text x="468" y="52" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">refere N—1</text>
+      <line x1="420" y1="122" x2="520" y2="166" stroke="#000"/>
+      <text x="468" y="128" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">cita 0..N — 0..N</text>
+      <line x1="625" y1="76" x2="625" y2="140" stroke="#000"/>
+      <text x="700" y="112" text-anchor="middle" font-size="9.5" font-family="Liberation Serif, Times New Roman, serif">inclui 1—0..N</text>
+    </svg>
+    </div>
+    <h3>Modelo lógico</h3>
+    <p>Cada um dos quatro textos tem uma organização estável, embora o corpo seja prosa. O tipo não está escrito como campo: lê-se no nome do ficheiro.</p><p><b>Protesto marítimo</b> (<code>01_protesto_maritimo_sines.txt</code>). Título, local com código entre parênteses, data, narrativa do atraso, documento, contentor e última linha <code>Gravidade: alta</code>.</p><p><b>Diário de bordo</b> (<code>02_diario_bordo_leixoes.txt</code>). Título da escala, local e data, navio, conhecimento, dois contentores e <code>Gravidade: nenhuma</code>.</p><p><b>Telemetria de frio</b> (<code>03_telemetria_frio_vinho.txt</code>). Título, local e data, contentor reefer, conhecimento, leituras de temperatura e, no ficheiro gravado, <code>Gravidade: media</code>.</p><p><b>Ofício da AT</b> (<code>04_oficio_at_textil_entroncamento.txt</code>). Cabeçalho da Autoridade Tributária, local e data, contentor, carta de porte, EORI e <code>Gravidade: alta</code>.</p><p>O script <code>src/extract_unstructured.py</code> não produz um campo <code>leitura</code>. Os campos devolvidos são exatamente <code>documento</code>, <code>numero_bl</code>, <code>contentores</code>, <code>data</code>, <code>local</code>, <code>gravidade</code> e <code>incidente</code>. A expressão do documento de transporte não inclui AWB, porque nenhum dos quatro textos cita a guia aérea. O contrato aéreo não tem texto nesta amostra.</p><pre class="longo modelo">BL = re.compile(r&quot;\b(COSU\d{7}|MEDU\d{7}|CIM[A-Z0-9]+)\b&quot;)
+CONTENTOR = re.compile(r&quot;\b([A-Z]{4}\d{7})\b&quot;)
+DATA = re.compile(r&quot;\b(\d{2}/\d{2}/\d{4})\b&quot;)
+LOCAL = re.compile(r&quot;\b(PT[A-Z]{3})\b&quot;)
+GRAVIDADE = re.compile(r&quot;Gravidade:\s*(alta|media|média|nenhuma)&quot;, re.IGNORECASE)
+
+documento   string    nome do ficheiro, não o corpo
+numero_bl   string    primeira e única captura de BL; o script exige exatamente um documento
+contentores array&lt;string&gt;  CONTENTOR, excluindo tokens já lidos como BL; ordenados
+data        string|null    primeira data DD/MM/AAAA
+local       string|null    primeiro código PT e três letras
+gravidade   string    captura em minúsculas; média é normalizada para media
+incidente   boolean   verdadeiro se gravidade é alta ou media</pre>
+    <h3>Modelo físico</h3>
+    <p>O físico desta fonte é o texto gravado e o objeto que a extração devolve. O protesto de Sines está abaixo, seguido da extração real. Os outros três textos e as respetivas extrações estão no Anexo B.</p><pre class="longo modelo">CARTA DE PROTESTO MARÍTIMO
+
+Porto de Sines (PTSIE), 12/03/2026.
+
+O comandante do navio COSCO SHIPPING AZALEA, viagem 026E, apresenta protesto
+pelas condições de mau tempo registadas à chegada ao Porto de Sines. O
+conhecimento COSU6123457 e o contentor CSNU1234567 ficaram retidos no
+fundeadouro, com um atraso de 2 dias face à escala prevista. A carga de
+células de bateria não apresenta danos visíveis. O transitário Transinsular
+foi informado no próprio dia.
+
+Gravidade: alta
+</pre><pre class="longo modelo">{
+  &quot;documento&quot;: &quot;01_protesto_maritimo_sines.txt&quot;,
+  &quot;numero_bl&quot;: &quot;COSU6123457&quot;,
+  &quot;contentores&quot;: [
+    &quot;CSNU1234567&quot;
+  ],
+  &quot;data&quot;: &quot;12/03/2026&quot;,
+  &quot;local&quot;: &quot;PTSIE&quot;,
+  &quot;gravidade&quot;: &quot;alta&quot;,
+  &quot;incidente&quot;: true
+}</pre><p>Rastreabilidade. No conceptual, a ocorrência refere o documento COSU6123457 e cita o contentor CSNU1234567. No lógico, a expressão do BL e a linha Gravidade produzem esses campos, e a gravidade alta torna <code>incidente</code> verdadeiro. No físico, o ficheiro contém a prosa e a extração devolve os valores acima. As consultas voltam a ler os quatro textos.</p>
+    <div class="legenda">Tabela 5. Glossário mínimo para a discussão.</div><table class="grosso"><thead><tr><th>Termo</th><th>Sentido neste trabalho</th></tr></thead><tbody><tr><td>USCC</td><td>Identificador da empresa chinesa, 18 caracteres</td></tr><tr><td>EORI</td><td>Identificador do operador na União Europeia. Nesta amostra começa por PT</td></tr><tr><td>HS6 e HS10</td><td>Raiz aduaneira comum de 6 dígitos e código chinês de 10</td></tr><tr><td>BL, AWB, CIM</td><td>Conhecimento marítimo, guia aérea e carta de porte ferroviária</td></tr><tr><td>Jin</td><td>Unidade de peso usada na fatura chinesa. 1 jin = 0,5 kg</td></tr><tr><td>Incoterm</td><td>Quem paga o transporte e onde muda a responsabilidade. FOB, CIF, FCA, CIP</td></tr><tr><td>Liquidação</td><td>Conversão do valor da fatura para euros, já feita no lado chinês</td></tr><tr><td>AEO e OEA</td><td>Estatuto de operador autorizado, na China e em Portugal</td></tr></tbody></table>
+    <h2>Leitura da expedição das células, do meu lado</h2>
+    <p>Na discussão consigo percorrer o contrato CN-2026-001 sem abrir o código. O conhecimento COSU6123457 é um Master BL de entrada. O consignatário é a CALB Portugal, EORI PT517890123. O transitário é a Transinsular, EORI PT501112223. O porto de carga é CNSHA e o de descarga é PTSIE. A data de emissão está escrita 20/02/2026 e o incoterm é FOB, o mesmo do contrato chinês.</p>
+    <p>A escala ESC-014 é o navio COSCO SHIPPING AZALEA, viagem 026E, ETA 12/03/2026 e ETD 14/03/2026. O contentor CSNU1234567 é um 45G1, com 1 800 kg de carga, estado descarregado. No dia 15/03/2026 o Luís Simões leva-o 12 km até ao armazém ARM-ZILS-01, o Armazém ZILS Sines. O protesto marítimo, com data 12/03/2026 e gravidade alta, diz que o mesmo BL e o mesmo contentor tiveram dois dias de atraso por mau tempo. É este texto que faz a Q02 contar um alerta na Transinsular e a Q09 marcar incidente neste contrato.</p>
+    <h2>Leitura do vinho, em que o sentido se inverte</h2>
+    <p>O contrato CN-2026-005 não é uma importação portuguesa. O conhecimento MEDU4455667 tem sentido de saída. A parte portuguesa é o expedidor, Douro Wine Export, EORI PT509998887, e o transitário é a Rangel. O porto de carga é PTLEI e o de descarga é CNSHA. A escala ESC-030, navio MSC DOURO, sai em 09/03/2026. O contentor reefer MSCU4455661, tipo 22R1, leva 7 200 kg e fica com estado embarcado, por isso a Q01, que pede descarregados em Sines, não o devolve.</p>
+    <p>Antes do embarque, no dia 07/03/2026, há um percurso de 15 km do entreposto frigorífico até Leixões. A telemetria de 08/03/2026 regista um pico de 9,2 C. A declaração chinesa deste BL só aparece em 2026-04-02, já como importação. A Q10 mede 24 dias entre a saída portuguesa e essa declaração, e não entre uma ETA de chegada a Portugal.</p>
+
+    <h1>5. O subtópico do David e as chaves de ligação</h1>
+    <p>O David guarda quem vende, o quê, a que preço, com que fatura, declaração e liquidação cambial. São oito tabelas. Empresa, pauta, produto, contrato, fatura, linha, declaração e liquidação. À volta disto há quatro XML. Fichas técnicas com atributos diferentes por produto, certificados de origem, cartas de crédito e feiras.</p>
+    <p>Eu não copio essas tabelas. No conhecimento gravei o numero_contrato e o numero_bl iguais aos da fatura dele, e o EORI da parte portuguesa. O HS a seis dígitos fica do lado dele. Quando uma consulta de grupo precisa da posição pautal, parte do meu contentor, segue o BL até à fatura e da linha até à pauta.</p>
+    <div class="legenda">Tabela 6. Heterogeneidade que o P2 tem de resolver.</div><table class="grosso"><thead><tr><th>Conflito</th><th>Tipo</th><th>China, David</th><th>Portugal, Afonso</th><th>Regra para o P2</th></tr></thead><tbody><tr><td>Data</td><td>Sintático</td><td>2026-03-12</td><td>12/03/2026</td><td>ISO 8601</td></tr><tr><td>Peso</td><td>Semântico</td><td>jin (1 jin = 0,5 kg)</td><td>kg</td><td>Converter para kg</td></tr><tr><td>Drone</td><td>Semântico</td><td>200 kg líquidos</td><td>860 kg brutos</td><td>Guardar os dois</td></tr><tr><td>Guia aérea</td><td>Sintático</td><td>AWB78412345678</td><td>784-12345678</td><td>Comparar sem hífen</td></tr><tr><td>Empresa</td><td>Estrutural</td><td>USCC de 18 caracteres</td><td>EORI PT</td><td>Ligação no contrato</td></tr><tr><td>Estado</td><td>Semântico</td><td>Released, Inspected, Pending</td><td>descarregado, embarcado, entregue</td><td>Vocabulário global</td></tr><tr><td>Porto</td><td>Semântico</td><td>UN/LOCODE</td><td>UN/LOCODE e o código PTENT</td><td>Código e nome</td></tr><tr><td>Moeda</td><td>Semântico</td><td>USD, CNY ou EUR</td><td>A logística não tem valor</td><td>Euro da liquidação</td></tr></tbody></table>
+
+    <h1>6. Qualidade dos dados do meu lado</h1>
+    <h2>Qualidade das fontes A1 e A2</h2><p>A fonte A1 é validada automaticamente pelo <code>$jsonSchema</code> em <code>models/mongodb_json_schemas.json</code>, que impõe os campos obrigatórios, os tipos BSON (incluindo arrays tipados e <code>["string", "null"]</code> em <code>contentores.escala_id</code>), os domínios fechados (<code>enum</code>) e a opcionalidade de <code>codigo_interno</code> em <code>portos_terminais</code>. Cada documento tem <code>_id</code> único dentro da coleção e <code>build_p1.py</code> valida todos os 32 documentos gerados contra este esquema. As referências entre documentos são lógicas, não chaves estrangeiras. O contentor ferroviário TCKU9988776 tem <code>escala_id</code> nulo, porque não há escala de navio. PTENT usa <code>codigo_interno</code> verdadeiro, por não ser um UN/LOCODE oficial, e <code>PTVFS</code> em PER-004 identifica a fronteira ferroviária de Vilar Formoso, ponto de passagem externo aos terminais de <code>portos_terminais</code>. Na guia aérea, <code>numero_awb</code> e <code>numero_bl_integracao</code> estão duplicados de propósito: um é o identificador público, o outro é a forma guardada na fatura chinesa.</p><p>A fonte A2 é lida por <code>src/extract_unstructured.py</code> com regras determinísticas. Cada texto tem de conter exatamente um documento de transporte. A gravidade <code>média</code> seria normalizada para <code>media</code>; o ficheiro da telemetria já está gravado como <code>media</code>. Gravidade alta ou media conta como incidente. Gravidade nenhuma fica registada e não entra nos alertas. O gerador confere as quatro gravidades esperadas antes de gravar <code>extracoes_logistica.json</code>.</p><h2>Atributos de qualidade do sistema</h2><p>A reprodutibilidade verifica-se porque <code>build_p1.py</code> recria as fontes e <code>run_queries.py</code> confere as consultas. A autonomia mantém-se porque não há chave estrangeira entre as fontes dos dois alunos. A rastreabilidade faz-se pelo mesmo contrato e pelo mesmo documento de transporte.</p><p class="nota">Nota transversal do grupo, sem ser regra da fonte JSON: no lado do David, o SQL usa chaves estrangeiras, UNIQUE e CHECK. Isso está descrito no relatório dele.</p>
+    <p>Os dados são sintéticos. Do meu lado, a soma dos contentores de cada BL coincide com o peso comercial convertido de jin para kg, exceto no aéreo. Aí a fatura tem 200 kg líquidos e a guia tem 860 kg brutos. A diferença de 660 kg é embalagem e é um conflito semântico, não um erro de carga.</p>
+    <p>O vinho sai de Leixões com um pico de temperatura escrito na telemetria. O têxtil chega ao Entroncamento e o ofício da AT retém o contentor. O protesto de Sines explica o atraso do COSU6123457. O diário de Leixões existe para mostrar que nem todo o texto é um incidente.</p>
+    <p>Deixei estes desencontros de propósito, porque são o que o P2 tem de resolver e não bugs de carga. A data portuguesa não está em ISO. O peso que eu guardo é quilograma e o do David é jin. A guia aérea tem dois identificadores. O peso bruto dos drones não fecha com o peso líquido da fatura. O certificado do vinho não está válido. Setúbal não tem movimentos. PTENT é um código interno. O Luís Simões conduz e não aparece como transitário. Nada disto é corrigido nas fontes. As consultas complexas é que aplicam a regra, e dizem qual foi.</p>
+
+    <h1>7. Especificação das consultas</h1>
+    <p>Filtrar, agregar, percorrer relações e cruzar fontes são operações das consultas, não requisitos funcionais do sistema de logística. Uma consulta simples filtra ou junta por uma chave, sem conversão. Uma intermédia soma ou divide, ainda sem converter unidades nem datas. Uma complexa converte jin, datas ou identificadores, ou atravessa três ou quatro fontes. São quatro de cada nível. Eu assino a Q01 e a Q02. O cruzamento dos dois subtópicos está nas Q05 a Q12. O sistema integrado que tornaria esse cruzamento um caso de uso único fica para o P2.</p>
+    <div class="legenda">Especificação das consultas. Filtragem, agregação, relações e cruzamento ficam aqui, e não nos requisitos funcionais.</div><table class="grosso"><thead><tr><th>Operação</th><th>O que a consulta faz</th><th>Consulta</th><th>Nível</th><th>Quem</th></tr></thead><tbody><tr><td>Filtragem</td><td>Contentores por porto e estado</td><td><span class="qid">Q01</span></td><td>Simples</td><td>Afonso</td></tr><tr><td>Agregação</td><td>Documentos, km e alertas por transitário</td><td><span class="qid">Q02</span></td><td>Intermédia</td><td>Afonso</td></tr><tr><td>Filtragem</td><td>Contratos de exportação por moeda e valor</td><td><span class="qid">Q03</span></td><td>Simples</td><td>David</td></tr><tr><td>Agregação</td><td>Euros liquidados e certificados válidos</td><td><span class="qid">Q04</span></td><td>Intermédia</td><td>David</td></tr><tr><td>Relação entre fontes</td><td>Declaração chinesa e conhecimento</td><td><span class="qid">Q05</span></td><td>Simples</td><td>Grupo</td></tr><tr><td>Relação entre fontes</td><td>Porto de descarga de um contrato</td><td><span class="qid">Q06</span></td><td>Simples</td><td>Grupo</td></tr><tr><td>Agregação</td><td>Euros por quilograma à chegada</td><td><span class="qid">Q07</span></td><td>Intermédia</td><td>Grupo</td></tr><tr><td>Relação e agregação</td><td>Contentores por porto e por HS6</td><td><span class="qid">Q08</span></td><td>Intermédia</td><td>Grupo</td></tr><tr><td>Cruzamento</td><td>Jin e kg, com incidentes dos textos</td><td><span class="qid">Q09</span></td><td>Complexa</td><td>Grupo</td></tr><tr><td>Cruzamento</td><td>Dias entre declaração e marco logístico</td><td><span class="qid">Q10</span></td><td>Complexa</td><td>Grupo</td></tr><tr><td>Cruzamento</td><td>Carga com certificado válido</td><td><span class="qid">Q11</span></td><td>Complexa</td><td>Grupo</td></tr><tr><td>Cruzamento</td><td>Valor, peso e incidentes por modo</td><td><span class="qid">Q12</span></td><td>Complexa</td><td>Grupo</td></tr></tbody></table>
+    <p>As duas consultas seguintes correm só nas minhas fontes. A simples filtra uma coleção. A intermédia junta várias coleções ao texto livre. O enunciado executável das doze consultas está em <a href="https://github.com/AfonsoBitoque/mid-p01/blob/main/queries/run_queries.py">run_queries.py</a>.</p>
+    <h2><span class="qid">Q01</span>. Contentores descarregados no Porto de Sines</h2><p><b>Simples.</b> Afonso Bitoque. Filtro sobre uma coleção, sem junção e sem agregação. Só o contentor descarregado em Sines entra. Os de Leixões e o que está embarcado ficam de fora. A consulta MongoDB equivalente é a seguinte.</p><pre class="longo">db.contentores.find(
+  { porto: &quot;PTSIE&quot;, estado: &quot;descarregado&quot; },
+  { numero: 1, peso_carga_kg: 1, numero_bl: 1, estado: 1 }
+)</pre><div class="legenda">Resultado de Q01 (1 linha(s)).</div><table class="grosso"><thead><tr><th>numero</th><th>porto</th><th>peso_carga_kg</th><th>numero_bl</th><th>estado</th></tr></thead><tbody><tr><td>CSNU1234567</td><td>PTSIE</td><td>1 800</td><td>COSU6123457</td><td>descarregado</td></tr></tbody></table>
+    <h2><span class="qid">Q02</span>. Documentos, quilómetros e alertas por transitário</h2><p><b>Intermédia.</b> Afonso Bitoque. Agrupo os conhecimentos e a guia aérea pelo EORI do transitário, somo os quilómetros dos percursos com o mesmo BL e conto os textos cuja gravidade é alta ou média. A Transinsular trata dois documentos, faz 56 km por conta dos percursos associados e tem um alerta, o protesto de Sines. A guia aérea entra por numero_bl_integracao e não tem percurso, por isso os quilómetros da Portway são zero.</p><pre class="longo">A execução real está em queries/run_queries.py e lê os ficheiros JSON.
+Equivalente da mesma lógica, por transitário:
+
+1. documentos = conhecimentos_embarque.numero_bl
+   + cargas_aereas.numero_bl_integracao
+   agrupados por eori_transitario
+2. km = soma de percursos_terrestres.km com o mesmo numero_bl
+3. alertas = textos extraídos em que incidente = true
+4. ordenar pelo nome do operador
+
+db.conhecimentos_embarque.aggregate([
+  {
+    $group: {
+      _id: &quot;$eori_transitario&quot;,
+      documentos: { $sum: 1 },
+      bls: { $push: &quot;$numero_bl&quot; }
+    }
+  }
+])
+A guia aérea entra pelo mesmo eori_transitario, com numero_bl_integracao.
+Os quilómetros e os alertas juntam-se depois, pelo numero_bl.</pre><div class="legenda">Resultado de Q02 (4 linha(s)).</div><table class="grosso"><thead><tr><th>transitario</th><th>eori</th><th>documentos</th><th>km</th><th>alertas</th></tr></thead><tbody><tr><td>Medway - Operador Ferroviário de Mercadorias, S.A.</td><td>PT503334445</td><td>1</td><td>280</td><td>1</td></tr><tr><td>Portway - Handling de Portugal, S.A.</td><td>PT504445556</td><td>1</td><td>0</td><td>0</td></tr><tr><td>Rangel Invest, S.A.</td><td>PT505556667</td><td>1</td><td>15</td><td>1</td></tr><tr><td>Transinsular - Transportes Marítimos, S.A.</td><td>PT501112223</td><td>2</td><td>56</td><td>1</td></tr></tbody></table>
+
+    <h1>8. Consultas de grupo que cruzam a logística</h1>
+    <p>O enunciado pede filtragem, agregação, relações entre entidades e consultas que juntem fontes e subtópicos. A filtragem está na Q01 e na Q03. A agregação está na Q02, na Q04, na Q08 e na Q12. As relações entre entidades estão na Q05, na Q06 e na Q08. As Q05 a Q12 juntam os dois subtópicos. São quatro simples, quatro intermédias e quatro complexas. Uma consulta simples filtra ou junta por uma chave, sem conversão. Uma intermédia soma ou divide, ainda sem converter unidades nem datas. Uma complexa converte jin, datas ou identificadores, ou atravessa três ou quatro fontes. Na Q09 o caminho é este. Da linha de fatura leio peso_total_jin e multiplico por 0,5. Do contentor, ou da guia aérea, leio o peso operacional. A diferença fica em kg_logistica menos kg_comercial. O incidente existe se algum dos meus textos, com o mesmo BL, tiver gravidade alta ou média. Nas células a conta dá 3 600 jin, 1 800 kg, diferença zero, incidente sim. Nos drones dá 400 jin, 200 kg líquidos, 860 kg brutos, diferença 660, incidente não.</p>
+    <h2><span class="qid">Q05</span>. Correspondência direta entre a declaração chinesa e o conhecimento português</h2><p><b>Simples.</b> Afonso Bitoque e David Rodrigues. O BL da declaração chinesa é igual ao do meu conhecimento. A guia aérea não entra, porque vive noutra coleção e o identificador público tem hífen.</p><div class="legenda">Resultado de Q05 (4 linha(s)).</div><table class="grosso"><thead><tr><th>numero_bl</th><th>numero_contrato</th><th>sentido_cn</th><th>porto_cn</th><th>porto_pt</th></tr></thead><tbody><tr><td>CIMYIWU2026088</td><td>CN-2026-003</td><td>EXPORT_PT</td><td>CNYIU</td><td>PTENT</td></tr><tr><td>COSU6123457</td><td>CN-2026-001</td><td>EXPORT_PT</td><td>CNSHA</td><td>PTSIE</td></tr><tr><td>COSU7700011</td><td>CN-2026-002</td><td>EXPORT_PT</td><td>CNNGB</td><td>PTLEI</td></tr><tr><td>MEDU4455667</td><td>CN-2026-005</td><td>IMPORT_PT</td><td>CNSHA</td><td>PTLEI</td></tr></tbody></table>
+    <h2><span class="qid">Q06</span>. Porto de descarga em Portugal dos contratos de exportação chineses</h2><p><b>Simples.</b> Afonso Bitoque e David Rodrigues. Contratos de exportação com conhecimento associado. O porto de descarga sai das minhas coleções. O contrato da DJI não tem conhecimento marítimo, por isso fica de fora desta consulta simples.</p><div class="legenda">Resultado de Q06 (3 linha(s)).</div><table class="grosso"><thead><tr><th>numero_contrato</th><th>empresa_cn</th><th>numero_bl</th><th>porto_descarga_pt</th></tr></thead><tbody><tr><td>CN-2026-001</td><td>CALB Co., Ltd.</td><td>COSU6123457</td><td>PTSIE</td></tr><tr><td>CN-2026-002</td><td>BYD Company Limited</td><td>COSU7700011</td><td>PTLEI</td></tr><tr><td>CN-2026-003</td><td>Yiwu LusoTex Trading Co.</td><td>CIMYIWU2026088</td><td>PTENT</td></tr></tbody></table>
+    <h2><span class="qid">Q07</span>. Valor comercial por quilograma logístico</h2><p><b>Intermédia.</b> Afonso Bitoque e David Rodrigues. O euro já liquidado pelo David a dividir pelo peso que eu registei à chegada. Ainda não se converte o jin. O drone fica caro por quilograma porque o denominador é o peso bruto, 860 kg.</p><div class="legenda">Resultado de Q07 (5 linha(s)).</div><table class="grosso"><thead><tr><th>numero_contrato</th><th>empresa_cn</th><th>montante_eur</th><th>kg_logistica</th><th>eur_por_kg</th></tr></thead><tbody><tr><td>CN-2026-001</td><td>CALB Co., Ltd.</td><td>171 120</td><td>1 800</td><td>95.07</td></tr><tr><td>CN-2026-002</td><td>BYD Company Limited</td><td>312 800</td><td>16 000</td><td>19.55</td></tr><tr><td>CN-2026-003</td><td>Yiwu LusoTex Trading Co.</td><td>122 880</td><td>11 000</td><td>11.17</td></tr><tr><td>CN-2026-004</td><td>SZ DJI Technology Co., Ltd.</td><td>141 050</td><td>860</td><td>164.01</td></tr><tr><td>CN-2026-005</td><td>Shanghai Porto Wine Import Co.</td><td>48 000</td><td>7 200</td><td>6.67</td></tr></tbody></table>
+    <h2><span class="qid">Q08</span>. Contentores por porto português e posição HS a 6 dígitos</h2><p><b>Intermédia.</b> Afonso Bitoque e David Rodrigues. Cada contentor meu liga-se à pauta chinesa pelo BL. Leixões junta dois contentores de packs, posição 850760, e o reefer do vinho, posição 220421. A carga aérea não tem contentor ISO.</p><div class="legenda">Resultado de Q08 (4 linha(s)).</div><table class="grosso"><thead><tr><th>porto_pt</th><th>hs_6</th><th>contentores</th></tr></thead><tbody><tr><td>PTENT</td><td>620342</td><td>1</td></tr><tr><td>PTLEI</td><td>220421</td><td>1</td></tr><tr><td>PTLEI</td><td>850760</td><td>2</td></tr><tr><td>PTSIE</td><td>850760</td><td>1</td></tr></tbody></table>
+    <h2><span class="qid">Q09</span>. Peso comercial em jin convertido para kg, contra o peso logístico, com incidentes</h2><p><b>Complexa.</b> Afonso Bitoque e David Rodrigues. O peso da linha de fatura, em jin, passa a kg com o fator 0,5 e compara-se com o meu peso. Só o drone difere. Os incidentes vêm dos meus textos.</p><div class="legenda">Resultado de Q09 (5 linha(s)).</div><table class="grosso"><thead><tr><th>numero_contrato</th><th>empresa_cn</th><th>kg_comercial</th><th>kg_logistica</th><th>diferenca_kg</th><th>montante_eur</th><th>incidente</th></tr></thead><tbody><tr><td>CN-2026-001</td><td>CALB Co., Ltd.</td><td>1 800</td><td>1 800</td><td>0</td><td>171 120</td><td>sim</td></tr><tr><td>CN-2026-002</td><td>BYD Company Limited</td><td>16 000</td><td>16 000</td><td>0</td><td>312 800</td><td>nao</td></tr><tr><td>CN-2026-003</td><td>Yiwu LusoTex Trading Co.</td><td>11 000</td><td>11 000</td><td>0</td><td>122 880</td><td>sim</td></tr><tr><td>CN-2026-004</td><td>SZ DJI Technology Co., Ltd.</td><td>200</td><td>860</td><td>660</td><td>141 050</td><td>nao</td></tr><tr><td>CN-2026-005</td><td>Shanghai Porto Wine Import Co.</td><td>7 200</td><td>7 200</td><td>0</td><td>48 000</td><td>sim</td></tr></tbody></table>
+    <h2><span class="qid">Q10</span>. Tempo entre a declaração chinesa e o marco logístico português</h2><p><b>Complexa.</b> Afonso Bitoque e David Rodrigues. A data chinesa está em AAAA-MM-DD e a minha em DD/MM/AAAA. No marítimo de entrada uso a ETA. No comboio uso a data do percurso. No aéreo uso a chegada e alinho AWB78412345678 com 784-12345678. No vinho o marco português é a saída do navio, anterior à declaração chinesa de importação.</p><div class="legenda">Resultado de Q10 (5 linha(s)).</div><table class="grosso"><thead><tr><th>numero_bl</th><th>sentido_cn</th><th>data_cn</th><th>marco_pt</th><th>data_pt</th><th>dias</th><th>incidente</th></tr></thead><tbody><tr><td>AWB78412345678</td><td>EXPORT_PT</td><td>2026-03-04</td><td>chegada_aerea</td><td>2026-03-07</td><td>3</td><td>nao</td></tr><tr><td>CIMYIWU2026088</td><td>EXPORT_PT</td><td>2026-02-25</td><td>chegada_ferroviaria</td><td>2026-03-16</td><td>19</td><td>sim</td></tr><tr><td>COSU6123457</td><td>EXPORT_PT</td><td>2026-02-18</td><td>eta_escala</td><td>2026-03-12</td><td>22</td><td>sim</td></tr><tr><td>COSU7700011</td><td>EXPORT_PT</td><td>2026-02-22</td><td>eta_escala</td><td>2026-03-18</td><td>24</td><td>nao</td></tr><tr><td>MEDU4455667</td><td>IMPORT_PT</td><td>2026-04-02</td><td>etd_escala</td><td>2026-03-09</td><td>24</td><td>sim</td></tr></tbody></table>
+    <h2><span class="qid">Q11</span>. Certificado de origem válido, estado aduaneiro e localização em Portugal</h2><p><b>Complexa.</b> Afonso Bitoque e David Rodrigues. Um certificado válido no XML, o estado da declaração e o último sítio onde eu tenho a carga. O vinho fica de fora porque o certificado ainda está por confirmar. Os drones já foram entregues ao consignatário.</p><div class="legenda">Resultado de Q11 (5 linha(s)).</div><table class="grosso"><thead><tr><th>certificado</th><th>numero_fatura</th><th>numero_bl</th><th>estado_declaracao</th><th>localizacao_pt</th></tr></thead><tbody><tr><td>CO-2026-001</td><td>INV-2026-001</td><td>COSU6123457</td><td>Released</td><td>Armazém ZILS Sines</td></tr><tr><td>CO-2026-002</td><td>INV-2026-002</td><td>COSU7700011</td><td>Released</td><td>Plataforma Logística de Gaia</td></tr><tr><td>CO-2026-003</td><td>INV-2026-003</td><td>CIMYIWU2026088</td><td>Inspected</td><td>Plataforma do Entroncamento</td></tr><tr><td>CO-2026-003B</td><td>INV-2026-003</td><td>CIMYIWU2026088</td><td>Inspected</td><td>Plataforma do Entroncamento</td></tr><tr><td>CO-2026-004</td><td>INV-2026-004</td><td>AWB78412345678</td><td>Released</td><td>Entregue ao consignatário</td></tr></tbody></table>
+    <h2><span class="qid">Q12</span>. Valor, peso e incidentes por modo, só com certificado de origem válido</h2><p><b>Complexa.</b> Afonso Bitoque e David Rodrigues. Entram as quatro fontes. O certificado válido vem do XML, o euro da liquidação, o modo e o peso das minhas coleções, e o incidente dos textos. Sem certificado válido, o vinho sai. No marítimo ficam duas expedições, 483 920 euros, 17 800 kg e o incidente de Sines.</p><div class="legenda">Resultado de Q12 (3 linha(s)).</div><table class="grosso"><thead><tr><th>modo</th><th>expedicoes</th><th>total_eur</th><th>total_kg</th><th>incidentes</th></tr></thead><tbody><tr><td>aereo</td><td>1</td><td>141 050</td><td>860</td><td>0</td></tr><tr><td>ferroviario</td><td>1</td><td>122 880</td><td>11 000</td><td>1</td></tr><tr><td>maritimo</td><td>2</td><td>483 920</td><td>17 800</td><td>1</td></tr></tbody></table>
+    
+    <h1>9. Execução, contribuição e declaração de uso de IA</h1>
+    <p>A geração das quatro fontes está em <code>src/build_p1.py</code> e o atalho que a corre e verifica as consultas está em <code>executar.sh</code>. A verificação lê outra vez o SQLite, o JSON, o XML e os textos e termina com erro se algum resultado deixar de coincidir com <code>queries/expected_results.json</code>. A única dependência obrigatória é o Python 3.</p>
+    <p>Os comandos correm a partir da raiz do repositório (branch <code>main</code>). O atalho <code>executar.sh</code> gera as fontes e confere as doze consultas.</p><pre class="modelo">python3 src/build_p1.py
+python3 queries/run_queries.py todos
+python3 queries/run_queries.py afonso
+python3 queries/run_queries.py grupo
+./executar.sh</pre>
+    <p>Os nomes de empresas que aparecem nos dados são contexto de domínio. NIF, EORI, USCC, números de contentor, contratos e montantes são fictícios. As taxas de câmbio são hipóteses de trabalho, 0,92 e 0,91 euros por dólar, 0,128 euros por yuan, e 1 no contrato já em euros. Não são cotações do Banco Central Europeu.</p>
+    <div class="legenda">Tabela 7. Distribuição do trabalho.</div><table class="grosso"><thead><tr><th>Parte</th><th>Responsabilidade</th></tr></thead><tbody><tr><td>Afonso Bitoque (79925)</td><td>Fontes A1 e A2, consultas Q01 e Q02, lado logístico de Q05 a Q12.</td></tr><tr><td>David Rodrigues (79994)</td><td>Fontes D1 e D2, consultas Q03 e Q04, lado comercial de Q05 a Q12.</td></tr><tr><td>Os dois</td><td>Domínio, cinco expedições, chaves de ligação, consultas Q05 a Q12 e tabela de heterogeneidade.</td></tr></tbody></table>
+    <p><b>Uso de IA generativa.</b> O Grok, no Cursor, ajudou a delimitar o modelo, a gerar dados sintéticos coerentes entre os dois lados, a escrever os scripts e a redigir este relatório. As consultas foram executadas localmente e os resultados foram conferidos pelo script. A ferramenta não substitui a discussão oral.</p>
+    <h2 class="refs">Referências</h2>
+    <p class="nota">[1] Universidade do Algarve, enunciado de Modelação e Integração de Dados, projetos P1 e P2, 2026/2027.</p>
+    <p class="nota">[2] International Chamber of Commerce, Incoterms 2020.</p>
+    <p class="nota">[3] World Customs Organization, Harmonized Commodity Description and Coding System.</p>
+    <p class="nota">[4] UNECE, United Nations Code for Trade and Transport Locations (UN/LOCODE).</p>
+    <p class="nota">[5] International Chamber of Commerce, Uniform Customs and Practice for Documentary Credits, UCP 600.</p>
+    <h1 class="anexo">Anexo A. Coleções JSON e esquema</h1><p>Um documento real de cada coleção, e o esquema gerado. Os ficheiros completos estão na pasta data/mongodb.</p><h2>operadores_logisticos</h2><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;OP-LOG-01&quot;,
+  &quot;eori&quot;: &quot;PT501112223&quot;,
+  &quot;nif&quot;: &quot;501112223&quot;,
+  &quot;nome&quot;: &quot;Transinsular - Transportes Marítimos, S.A.&quot;,
+  &quot;tipo&quot;: &quot;Transitário&quot;,
+  &quot;oea&quot;: true,
+  &quot;modos&quot;: [
+    &quot;maritimo&quot;
+  ]
+}</pre><h2>portos_terminais</h2><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;PTENT&quot;,
+  &quot;unlocode&quot;: &quot;PTENT&quot;,
+  &quot;nome&quot;: &quot;Terminal Ferroviário do Entroncamento&quot;,
+  &quot;tipo&quot;: &quot;ferroviario&quot;,
+  &quot;autoridade&quot;: &quot;Infraestruturas de Portugal&quot;,
+  &quot;codigo_interno&quot;: true
+}</pre><h2>escalas_navios</h2><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;ESC-014&quot;,
+  &quot;navio&quot;: &quot;COSCO SHIPPING AZALEA&quot;,
+  &quot;imo&quot;: &quot;9400123&quot;,
+  &quot;viagem&quot;: &quot;026E&quot;,
+  &quot;porto&quot;: &quot;PTSIE&quot;,
+  &quot;sentido&quot;: &quot;entrada&quot;,
+  &quot;eta&quot;: &quot;12/03/2026&quot;,
+  &quot;etd&quot;: &quot;14/03/2026&quot;,
+  &quot;numeros_bl&quot;: [
+    &quot;COSU6123457&quot;
+  ]
+}</pre><h2>contentores</h2><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;TCKU9988776&quot;,
+  &quot;numero&quot;: &quot;TCKU9988776&quot;,
+  &quot;tipo_iso&quot;: &quot;45G1&quot;,
+  &quot;peso_carga_kg&quot;: 11000,
+  &quot;porto&quot;: &quot;PTENT&quot;,
+  &quot;numero_bl&quot;: &quot;CIMYIWU2026088&quot;,
+  &quot;estado&quot;: &quot;descarregado&quot;,
+  &quot;escala_id&quot;: null
+}</pre><h2>conhecimentos_embarque</h2><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;COSU6123457&quot;,
+  &quot;numero_bl&quot;: &quot;COSU6123457&quot;,
+  &quot;tipo_documento&quot;: &quot;Master BL&quot;,
+  &quot;sentido&quot;: &quot;entrada&quot;,
+  &quot;numero_contrato&quot;: &quot;CN-2026-001&quot;,
+  &quot;eori_parte_pt&quot;: &quot;PT517890123&quot;,
+  &quot;nome_parte_pt&quot;: &quot;CALB Portugal, S.A.&quot;,
+  &quot;papel_parte_pt&quot;: &quot;consignatario&quot;,
+  &quot;eori_transitario&quot;: &quot;PT501112223&quot;,
+  &quot;porto_carga&quot;: &quot;CNSHA&quot;,
+  &quot;porto_descarga&quot;: &quot;PTSIE&quot;,
+  &quot;data_emissao&quot;: &quot;20/02/2026&quot;,
+  &quot;incoterm&quot;: &quot;FOB&quot;
+}</pre><h2>percursos_terrestres</h2><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;PER-004&quot;,
+  &quot;numero_bl&quot;: &quot;CIMYIWU2026088&quot;,
+  &quot;numero_contentor&quot;: &quot;TCKU9988776&quot;,
+  &quot;modo&quot;: &quot;ferroviario&quot;,
+  &quot;origem&quot;: &quot;PTVFS&quot;,
+  &quot;destino&quot;: &quot;ARM-ENT-01&quot;,
+  &quot;eori_transportador&quot;: &quot;PT503334445&quot;,
+  &quot;data&quot;: &quot;16/03/2026&quot;,
+  &quot;km&quot;: 280
+}</pre><h2>armazens</h2><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;ARM-GAIA-02&quot;,
+  &quot;nome&quot;: &quot;Entreposto frigorífico de Leixões&quot;,
+  &quot;tipo&quot;: &quot;entreposto frigorífico&quot;,
+  &quot;no&quot;: &quot;PTLEI&quot;,
+  &quot;capacidade_teu&quot;: 150
+}</pre><h2>cargas_aereas</h2><pre class="longo modelo">{
+  &quot;_id&quot;: &quot;784-12345678&quot;,
+  &quot;numero_awb&quot;: &quot;784-12345678&quot;,
+  &quot;numero_bl_integracao&quot;: &quot;AWB78412345678&quot;,
+  &quot;numero_contrato&quot;: &quot;CN-2026-004&quot;,
+  &quot;sentido&quot;: &quot;entrada&quot;,
+  &quot;eori_parte_pt&quot;: &quot;PT500246810&quot;,
+  &quot;nome_parte_pt&quot;: &quot;Worten - Equipamentos para o Lar, S.A.&quot;,
+  &quot;papel_parte_pt&quot;: &quot;consignatario&quot;,
+  &quot;eori_transitario&quot;: &quot;PT504445556&quot;,
+  &quot;aeroporto_origem&quot;: &quot;CNPVG&quot;,
+  &quot;aeroporto_destino&quot;: &quot;PTLIS&quot;,
+  &quot;voo&quot;: &quot;TP864&quot;,
+  &quot;data_chegada&quot;: &quot;07/03/2026&quot;,
+  &quot;peso_bruto_kg&quot;: 860,
+  &quot;incoterm&quot;: &quot;CIP&quot;,
+  &quot;estado&quot;: &quot;entregue&quot;
+}</pre><h2>mongodb_json_schemas.json</h2><pre class="longo modelo">{
+  &quot;operadores_logisticos&quot;: {
+    &quot;$jsonSchema&quot;: {
+      &quot;bsonType&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;_id&quot;,
+        &quot;eori&quot;,
+        &quot;nif&quot;,
+        &quot;nome&quot;,
+        &quot;tipo&quot;,
+        &quot;oea&quot;,
+        &quot;modos&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;_id&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;eori&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;nif&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;nome&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;tipo&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;Transitário&quot;,
+            &quot;Transportador rodoviário&quot;,
+            &quot;Operador ferroviário&quot;,
+            &quot;Handling aéreo&quot;
+          ]
+        },
+        &quot;oea&quot;: {
+          &quot;bsonType&quot;: &quot;bool&quot;
+        },
+        &quot;modos&quot;: {
+          &quot;bsonType&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;bsonType&quot;: &quot;string&quot;,
+            &quot;enum&quot;: [
+              &quot;maritimo&quot;,
+              &quot;rodoviario&quot;,
+              &quot;ferroviario&quot;,
+              &quot;aereo&quot;
+            ]
+          }
+        }
+      }
+    }
+  },
+  &quot;portos_terminais&quot;: {
+    &quot;$jsonSchema&quot;: {
+      &quot;bsonType&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;_id&quot;,
+        &quot;unlocode&quot;,
+        &quot;nome&quot;,
+        &quot;tipo&quot;,
+        &quot;autoridade&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;_id&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;unlocode&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;nome&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;tipo&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;maritimo&quot;,
+            &quot;ferroviario&quot;,
+            &quot;aereo&quot;
+          ]
+        },
+        &quot;autoridade&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;codigo_interno&quot;: {
+          &quot;bsonType&quot;: &quot;bool&quot;
+        }
+      }
+    }
+  },
+  &quot;escalas_navios&quot;: {
+    &quot;$jsonSchema&quot;: {
+      &quot;bsonType&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;_id&quot;,
+        &quot;navio&quot;,
+        &quot;imo&quot;,
+        &quot;viagem&quot;,
+        &quot;porto&quot;,
+        &quot;sentido&quot;,
+        &quot;eta&quot;,
+        &quot;etd&quot;,
+        &quot;numeros_bl&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;_id&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;navio&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;imo&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;viagem&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;porto&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;sentido&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;entrada&quot;,
+            &quot;saida&quot;
+          ]
+        },
+        &quot;eta&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;etd&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;numeros_bl&quot;: {
+          &quot;bsonType&quot;: &quot;array&quot;,
+          &quot;items&quot;: {
+            &quot;bsonType&quot;: &quot;string&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;contentores&quot;: {
+    &quot;$jsonSchema&quot;: {
+      &quot;bsonType&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;_id&quot;,
+        &quot;numero&quot;,
+        &quot;tipo_iso&quot;,
+        &quot;peso_carga_kg&quot;,
+        &quot;porto&quot;,
+        &quot;numero_bl&quot;,
+        &quot;estado&quot;,
+        &quot;escala_id&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;_id&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;numero&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;tipo_iso&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;45G1&quot;,
+            &quot;22R1&quot;
+          ]
+        },
+        &quot;peso_carga_kg&quot;: {
+          &quot;bsonType&quot;: &quot;int&quot;
+        },
+        &quot;porto&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;numero_bl&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;estado&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;descarregado&quot;,
+            &quot;embarcado&quot;
+          ]
+        },
+        &quot;escala_id&quot;: {
+          &quot;bsonType&quot;: [
+            &quot;string&quot;,
+            &quot;null&quot;
+          ]
+        }
+      }
+    }
+  },
+  &quot;conhecimentos_embarque&quot;: {
+    &quot;$jsonSchema&quot;: {
+      &quot;bsonType&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;_id&quot;,
+        &quot;numero_bl&quot;,
+        &quot;tipo_documento&quot;,
+        &quot;sentido&quot;,
+        &quot;numero_contrato&quot;,
+        &quot;eori_parte_pt&quot;,
+        &quot;nome_parte_pt&quot;,
+        &quot;papel_parte_pt&quot;,
+        &quot;eori_transitario&quot;,
+        &quot;porto_carga&quot;,
+        &quot;porto_descarga&quot;,
+        &quot;data_emissao&quot;,
+        &quot;incoterm&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;_id&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;numero_bl&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;tipo_documento&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;Master BL&quot;,
+            &quot;CIM/SMGS&quot;
+          ]
+        },
+        &quot;sentido&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;entrada&quot;,
+            &quot;saida&quot;
+          ]
+        },
+        &quot;numero_contrato&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;eori_parte_pt&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;nome_parte_pt&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;papel_parte_pt&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;consignatario&quot;,
+            &quot;expedidor&quot;
+          ]
+        },
+        &quot;eori_transitario&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;porto_carga&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;porto_descarga&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;data_emissao&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;incoterm&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;FOB&quot;,
+            &quot;CIF&quot;,
+            &quot;CFR&quot;,
+            &quot;CIP&quot;,
+            &quot;EXW&quot;,
+            &quot;FCA&quot;,
+            &quot;DAP&quot;,
+            &quot;DDP&quot;
+          ]
+        }
+      }
+    }
+  },
+  &quot;percursos_terrestres&quot;: {
+    &quot;$jsonSchema&quot;: {
+      &quot;bsonType&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;_id&quot;,
+        &quot;numero_bl&quot;,
+        &quot;numero_contentor&quot;,
+        &quot;modo&quot;,
+        &quot;origem&quot;,
+        &quot;destino&quot;,
+        &quot;eori_transportador&quot;,
+        &quot;data&quot;,
+        &quot;km&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;_id&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;numero_bl&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;numero_contentor&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;modo&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;rodoviario&quot;,
+            &quot;ferroviario&quot;
+          ]
+        },
+        &quot;origem&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;destino&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;eori_transportador&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;data&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;km&quot;: {
+          &quot;bsonType&quot;: &quot;int&quot;
+        }
+      }
+    }
+  },
+  &quot;armazens&quot;: {
+    &quot;$jsonSchema&quot;: {
+      &quot;bsonType&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;_id&quot;,
+        &quot;nome&quot;,
+        &quot;tipo&quot;,
+        &quot;no&quot;,
+        &quot;capacidade_teu&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;_id&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;nome&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;tipo&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;entreposto aduaneiro&quot;,
+            &quot;armazém geral&quot;,
+            &quot;terminal ferroviário&quot;,
+            &quot;entreposto frigorífico&quot;
+          ]
+        },
+        &quot;no&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;capacidade_teu&quot;: {
+          &quot;bsonType&quot;: &quot;int&quot;
+        }
+      }
+    }
+  },
+  &quot;cargas_aereas&quot;: {
+    &quot;$jsonSchema&quot;: {
+      &quot;bsonType&quot;: &quot;object&quot;,
+      &quot;required&quot;: [
+        &quot;_id&quot;,
+        &quot;numero_awb&quot;,
+        &quot;numero_bl_integracao&quot;,
+        &quot;numero_contrato&quot;,
+        &quot;sentido&quot;,
+        &quot;eori_parte_pt&quot;,
+        &quot;nome_parte_pt&quot;,
+        &quot;papel_parte_pt&quot;,
+        &quot;eori_transitario&quot;,
+        &quot;aeroporto_origem&quot;,
+        &quot;aeroporto_destino&quot;,
+        &quot;voo&quot;,
+        &quot;data_chegada&quot;,
+        &quot;peso_bruto_kg&quot;,
+        &quot;incoterm&quot;,
+        &quot;estado&quot;
+      ],
+      &quot;additionalProperties&quot;: false,
+      &quot;properties&quot;: {
+        &quot;_id&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;numero_awb&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;numero_bl_integracao&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;numero_contrato&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;sentido&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;entrada&quot;,
+            &quot;saida&quot;
+          ]
+        },
+        &quot;eori_parte_pt&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;nome_parte_pt&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;papel_parte_pt&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;consignatario&quot;,
+            &quot;expedidor&quot;
+          ]
+        },
+        &quot;eori_transitario&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;aeroporto_origem&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;aeroporto_destino&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;voo&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;data_chegada&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;
+        },
+        &quot;peso_bruto_kg&quot;: {
+          &quot;bsonType&quot;: &quot;int&quot;
+        },
+        &quot;incoterm&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;FOB&quot;,
+            &quot;CIF&quot;,
+            &quot;CFR&quot;,
+            &quot;CIP&quot;,
+            &quot;EXW&quot;,
+            &quot;FCA&quot;,
+            &quot;DAP&quot;,
+            &quot;DDP&quot;
+          ]
+        },
+        &quot;estado&quot;: {
+          &quot;bsonType&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [
+            &quot;descarregado&quot;,
+            &quot;embarcado&quot;,
+            &quot;entregue&quot;
+          ]
+        }
+      }
+    }
+  }
+}
+</pre><h1 class="anexo">Anexo B. Textos restantes e extrações</h1><h2>02_diario_bordo_leixoes.txt</h2><pre class="longo modelo">DIÁRIO DE BORDO — ESCALA EM LEIXÕES
+
+Porto de Leixões (PTLEI), 18/03/2026.
+
+Navio COSCO SHIPPING PEONY, viagem 019W. Descarga concluída sem anomalias.
+Conhecimento COSU7700011. Contentores BMOU1111001 e BMOU1111002 entregues
+ao parque do terminal no mesmo dia. Sem espera de cais e sem danos à carga
+de packs de bateria.
+
+Gravidade: nenhuma
+</pre><pre class="longo modelo">{
+  &quot;documento&quot;: &quot;02_diario_bordo_leixoes.txt&quot;,
+  &quot;numero_bl&quot;: &quot;COSU7700011&quot;,
+  &quot;contentores&quot;: [
+    &quot;BMOU1111001&quot;,
+    &quot;BMOU1111002&quot;
+  ],
+  &quot;data&quot;: &quot;18/03/2026&quot;,
+  &quot;local&quot;: &quot;PTLEI&quot;,
+  &quot;gravidade&quot;: &quot;nenhuma&quot;,
+  &quot;incidente&quot;: false
+}</pre><h2>03_telemetria_frio_vinho.txt</h2><pre class="longo modelo">REGISTO DE TELEMETRIA — CADEIA DE FRIO
+
+Entreposto frigorífico de Leixões (PTLEI), 08/03/2026.
+
+Contentor reefer MSCU4455661, conhecimento MEDU4455667, carga de vinho do Douro.
+Leituras de temperatura ao longo do dia: 04:00 4.1 C; 08:00 4.0 C; 12:00 9.2 C;
+16:00 5.0 C. O pico das 12:00 ultrapassou o limite de 6 C durante a estadia
+no cais, antes da saída do navio MSC DOURO. A temperatura foi reposta no
+mesmo turno e a carga seguiu para embarque.
+
+Gravidade: media
+</pre><pre class="longo modelo">{
+  &quot;documento&quot;: &quot;03_telemetria_frio_vinho.txt&quot;,
+  &quot;numero_bl&quot;: &quot;MEDU4455667&quot;,
+  &quot;contentores&quot;: [
+    &quot;MSCU4455661&quot;
+  ],
+  &quot;data&quot;: &quot;08/03/2026&quot;,
+  &quot;local&quot;: &quot;PTLEI&quot;,
+  &quot;gravidade&quot;: &quot;media&quot;,
+  &quot;incidente&quot;: true
+}</pre><h2>04_oficio_at_textil_entroncamento.txt</h2><pre class="longo modelo">AUTORIDADE TRIBUTÁRIA E ADUANEIRA
+Alfândega de Lisboa — Delegação do Entroncamento
+
+Ofício de inspeção física
+Terminal Ferroviário do Entroncamento (PTENT), 17/03/2026.
+
+Notifica-se a retenção do contentor TCKU9988776, carta de porte CIMYIWU2026088,
+consignatário com EORI PT504998877 (Varziela Chinarte, Lda.). A mercadoria,
+calças de algodão, fica sob inspeção física. A retenção prevista é de 3 dias.
+O operador ferroviário Medway deve manter o contentor na plataforma.
+
+Gravidade: alta
+</pre><pre class="longo modelo">{
+  &quot;documento&quot;: &quot;04_oficio_at_textil_entroncamento.txt&quot;,
+  &quot;numero_bl&quot;: &quot;CIMYIWU2026088&quot;,
+  &quot;contentores&quot;: [
+    &quot;TCKU9988776&quot;
+  ],
+  &quot;data&quot;: &quot;17/03/2026&quot;,
+  &quot;local&quot;: &quot;PTENT&quot;,
+  &quot;gravidade&quot;: &quot;alta&quot;,
+  &quot;incidente&quot;: true
+}</pre>
+</body>
+</html>

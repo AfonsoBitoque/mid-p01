@@ -1,0 +1,47 @@
+[
+  {
+    "documento": "01_protesto_maritimo_sines.txt",
+    "numero_bl": "COSU6123457",
+    "contentores": [
+      "CSNU1234567"
+    ],
+    "data": "12/03/2026",
+    "local": "PTSIE",
+    "gravidade": "alta",
+    "incidente": true
+  },
+  {
+    "documento": "02_diario_bordo_leixoes.txt",
+    "numero_bl": "COSU7700011",
+    "contentores": [
+      "BMOU1111001",
+      "BMOU1111002"
+    ],
+    "data": "18/03/2026",
+    "local": "PTLEI",
+    "gravidade": "nenhuma",
+    "incidente": false
+  },
+  {
+    "documento": "03_telemetria_frio_vinho.txt",
+    "numero_bl": "MEDU4455667",
+    "contentores": [
+      "MSCU4455661"
+    ],
+    "data": "08/03/2026",
+    "local": "PTLEI",
+    "gravidade": "media",
+    "incidente": true
+  },
+  {
+    "documento": "04_oficio_at_textil_entroncamento.txt",
+    "numero_bl": "CIMYIWU2026088",
+    "contentores": [
+      "TCKU9988776"
+    ],
+    "data": "17/03/2026",
+    "local": "PTENT",
+    "gravidade": "alta",
+    "incidente": true
+  }
+]

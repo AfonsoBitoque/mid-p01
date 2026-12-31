@@ -1,0 +1,431 @@
+[
+  {
+    "id": "Q01",
+    "dificuldade": "Simples",
+    "responsavel": "Afonso Bitoque",
+    "titulo": "Contentores descarregados no Porto de Sines",
+    "linhas": [
+      {
+        "numero": "CSNU1234567",
+        "porto": "PTSIE",
+        "peso_carga_kg": 1800,
+        "numero_bl": "COSU6123457",
+        "estado": "descarregado"
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "dificuldade": "Intermédia",
+    "responsavel": "Afonso Bitoque",
+    "titulo": "Documentos, quilómetros e alertas por transitário",
+    "linhas": [
+      {
+        "transitario": "Medway - Operador Ferroviário de Mercadorias, S.A.",
+        "eori": "PT503334445",
+        "documentos": 1,
+        "km": 280,
+        "alertas": 1
+      },
+      {
+        "transitario": "Portway - Handling de Portugal, S.A.",
+        "eori": "PT504445556",
+        "documentos": 1,
+        "km": 0,
+        "alertas": 0
+      },
+      {
+        "transitario": "Rangel Invest, S.A.",
+        "eori": "PT505556667",
+        "documentos": 1,
+        "km": 15,
+        "alertas": 1
+      },
+      {
+        "transitario": "Transinsular - Transportes Marítimos, S.A.",
+        "eori": "PT501112223",
+        "documentos": 2,
+        "km": 56,
+        "alertas": 1
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "dificuldade": "Simples",
+    "responsavel": "David Rodrigues",
+    "titulo": "Contratos de exportação para Portugal acima de 100 000 USD",
+    "linhas": [
+      {
+        "numero_contrato": "CN-2026-002",
+        "comprador_pt": "Salvador Caetano Auto, S.A.",
+        "incoterm": "CIF",
+        "moeda": "USD",
+        "valor_total": 340000
+      },
+      {
+        "numero_contrato": "CN-2026-001",
+        "comprador_pt": "CALB Portugal, S.A.",
+        "incoterm": "FOB",
+        "moeda": "USD",
+        "valor_total": 186000
+      },
+      {
+        "numero_contrato": "CN-2026-004",
+        "comprador_pt": "Worten - Equipamentos para o Lar, S.A.",
+        "incoterm": "CIP",
+        "moeda": "USD",
+        "valor_total": 155000
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "dificuldade": "Intermédia",
+    "responsavel": "David Rodrigues",
+    "titulo": "Valor em euros e certificados de origem por empresa chinesa",
+    "linhas": [
+      {
+        "empresa": "BYD Company Limited",
+        "n_faturas": 1,
+        "total_eur": 312800,
+        "certificados_validos": 1
+      },
+      {
+        "empresa": "CALB Co., Ltd.",
+        "n_faturas": 1,
+        "total_eur": 171120,
+        "certificados_validos": 1
+      },
+      {
+        "empresa": "SZ DJI Technology Co., Ltd.",
+        "n_faturas": 1,
+        "total_eur": 141050,
+        "certificados_validos": 1
+      },
+      {
+        "empresa": "Shanghai Porto Wine Import Co.",
+        "n_faturas": 1,
+        "total_eur": 48000,
+        "certificados_validos": 0
+      },
+      {
+        "empresa": "Yiwu LusoTex Trading Co.",
+        "n_faturas": 1,
+        "total_eur": 122880,
+        "certificados_validos": 2
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "dificuldade": "Simples",
+    "responsavel": "Afonso Bitoque e David Rodrigues",
+    "titulo": "Correspondência direta entre a declaração chinesa e o conhecimento português",
+    "linhas": [
+      {
+        "numero_bl": "CIMYIWU2026088",
+        "numero_contrato": "CN-2026-003",
+        "sentido_cn": "EXPORT_PT",
+        "porto_cn": "CNYIU",
+        "porto_pt": "PTENT"
+      },
+      {
+        "numero_bl": "COSU6123457",
+        "numero_contrato": "CN-2026-001",
+        "sentido_cn": "EXPORT_PT",
+        "porto_cn": "CNSHA",
+        "porto_pt": "PTSIE"
+      },
+      {
+        "numero_bl": "COSU7700011",
+        "numero_contrato": "CN-2026-002",
+        "sentido_cn": "EXPORT_PT",
+        "porto_cn": "CNNGB",
+        "porto_pt": "PTLEI"
+      },
+      {
+        "numero_bl": "MEDU4455667",
+        "numero_contrato": "CN-2026-005",
+        "sentido_cn": "IMPORT_PT",
+        "porto_cn": "CNSHA",
+        "porto_pt": "PTLEI"
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "dificuldade": "Simples",
+    "responsavel": "Afonso Bitoque e David Rodrigues",
+    "titulo": "Porto de descarga em Portugal dos contratos de exportação chineses",
+    "linhas": [
+      {
+        "numero_contrato": "CN-2026-001",
+        "empresa_cn": "CALB Co., Ltd.",
+        "numero_bl": "COSU6123457",
+        "porto_descarga_pt": "PTSIE"
+      },
+      {
+        "numero_contrato": "CN-2026-002",
+        "empresa_cn": "BYD Company Limited",
+        "numero_bl": "COSU7700011",
+        "porto_descarga_pt": "PTLEI"
+      },
+      {
+        "numero_contrato": "CN-2026-003",
+        "empresa_cn": "Yiwu LusoTex Trading Co.",
+        "numero_bl": "CIMYIWU2026088",
+        "porto_descarga_pt": "PTENT"
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "dificuldade": "Intermédia",
+    "responsavel": "Afonso Bitoque e David Rodrigues",
+    "titulo": "Valor comercial por quilograma logístico",
+    "linhas": [
+      {
+        "numero_contrato": "CN-2026-001",
+        "empresa_cn": "CALB Co., Ltd.",
+        "montante_eur": 171120,
+        "kg_logistica": 1800,
+        "eur_por_kg": "95.07"
+      },
+      {
+        "numero_contrato": "CN-2026-002",
+        "empresa_cn": "BYD Company Limited",
+        "montante_eur": 312800,
+        "kg_logistica": 16000,
+        "eur_por_kg": "19.55"
+      },
+      {
+        "numero_contrato": "CN-2026-003",
+        "empresa_cn": "Yiwu LusoTex Trading Co.",
+        "montante_eur": 122880,
+        "kg_logistica": 11000,
+        "eur_por_kg": "11.17"
+      },
+      {
+        "numero_contrato": "CN-2026-004",
+        "empresa_cn": "SZ DJI Technology Co., Ltd.",
+        "montante_eur": 141050,
+        "kg_logistica": 860,
+        "eur_por_kg": "164.01"
+      },
+      {
+        "numero_contrato": "CN-2026-005",
+        "empresa_cn": "Shanghai Porto Wine Import Co.",
+        "montante_eur": 48000,
+        "kg_logistica": 7200,
+        "eur_por_kg": "6.67"
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "dificuldade": "Intermédia",
+    "responsavel": "Afonso Bitoque e David Rodrigues",
+    "titulo": "Contentores por porto português e posição HS a 6 dígitos",
+    "linhas": [
+      {
+        "porto_pt": "PTENT",
+        "hs_6": "620342",
+        "contentores": 1
+      },
+      {
+        "porto_pt": "PTLEI",
+        "hs_6": "220421",
+        "contentores": 1
+      },
+      {
+        "porto_pt": "PTLEI",
+        "hs_6": "850760",
+        "contentores": 2
+      },
+      {
+        "porto_pt": "PTSIE",
+        "hs_6": "850760",
+        "contentores": 1
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "dificuldade": "Complexa",
+    "responsavel": "Afonso Bitoque e David Rodrigues",
+    "titulo": "Peso comercial em jin convertido para kg, contra o peso logístico, com incidentes",
+    "linhas": [
+      {
+        "numero_contrato": "CN-2026-001",
+        "empresa_cn": "CALB Co., Ltd.",
+        "kg_comercial": 1800,
+        "kg_logistica": 1800,
+        "diferenca_kg": 0,
+        "montante_eur": 171120,
+        "incidente": "sim"
+      },
+      {
+        "numero_contrato": "CN-2026-002",
+        "empresa_cn": "BYD Company Limited",
+        "kg_comercial": 16000,
+        "kg_logistica": 16000,
+        "diferenca_kg": 0,
+        "montante_eur": 312800,
+        "incidente": "nao"
+      },
+      {
+        "numero_contrato": "CN-2026-003",
+        "empresa_cn": "Yiwu LusoTex Trading Co.",
+        "kg_comercial": 11000,
+        "kg_logistica": 11000,
+        "diferenca_kg": 0,
+        "montante_eur": 122880,
+        "incidente": "sim"
+      },
+      {
+        "numero_contrato": "CN-2026-004",
+        "empresa_cn": "SZ DJI Technology Co., Ltd.",
+        "kg_comercial": 200,
+        "kg_logistica": 860,
+        "diferenca_kg": 660,
+        "montante_eur": 141050,
+        "incidente": "nao"
+      },
+      {
+        "numero_contrato": "CN-2026-005",
+        "empresa_cn": "Shanghai Porto Wine Import Co.",
+        "kg_comercial": 7200,
+        "kg_logistica": 7200,
+        "diferenca_kg": 0,
+        "montante_eur": 48000,
+        "incidente": "sim"
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "dificuldade": "Complexa",
+    "responsavel": "Afonso Bitoque e David Rodrigues",
+    "titulo": "Tempo entre a declaração chinesa e o marco logístico português",
+    "linhas": [
+      {
+        "numero_bl": "AWB78412345678",
+        "sentido_cn": "EXPORT_PT",
+        "data_cn": "2026-03-04",
+        "marco_pt": "chegada_aerea",
+        "data_pt": "2026-03-07",
+        "dias": 3,
+        "incidente": "nao"
+      },
+      {
+        "numero_bl": "CIMYIWU2026088",
+        "sentido_cn": "EXPORT_PT",
+        "data_cn": "2026-02-25",
+        "marco_pt": "chegada_ferroviaria",
+        "data_pt": "2026-03-16",
+        "dias": 19,
+        "incidente": "sim"
+      },
+      {
+        "numero_bl": "COSU6123457",
+        "sentido_cn": "EXPORT_PT",
+        "data_cn": "2026-02-18",
+        "marco_pt": "eta_escala",
+        "data_pt": "2026-03-12",
+        "dias": 22,
+        "incidente": "sim"
+      },
+      {
+        "numero_bl": "COSU7700011",
+        "sentido_cn": "EXPORT_PT",
+        "data_cn": "2026-02-22",
+        "marco_pt": "eta_escala",
+        "data_pt": "2026-03-18",
+        "dias": 24,
+        "incidente": "nao"
+      },
+      {
+        "numero_bl": "MEDU4455667",
+        "sentido_cn": "IMPORT_PT",
+        "data_cn": "2026-04-02",
+        "marco_pt": "etd_escala",
+        "data_pt": "2026-03-09",
+        "dias": 24,
+        "incidente": "sim"
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "dificuldade": "Complexa",
+    "responsavel": "Afonso Bitoque e David Rodrigues",
+    "titulo": "Certificado de origem válido, estado aduaneiro e localização em Portugal",
+    "linhas": [
+      {
+        "certificado": "CO-2026-001",
+        "numero_fatura": "INV-2026-001",
+        "numero_bl": "COSU6123457",
+        "estado_declaracao": "Released",
+        "localizacao_pt": "Armazém ZILS Sines"
+      },
+      {
+        "certificado": "CO-2026-002",
+        "numero_fatura": "INV-2026-002",
+        "numero_bl": "COSU7700011",
+        "estado_declaracao": "Released",
+        "localizacao_pt": "Plataforma Logística de Gaia"
+      },
+      {
+        "certificado": "CO-2026-003",
+        "numero_fatura": "INV-2026-003",
+        "numero_bl": "CIMYIWU2026088",
+        "estado_declaracao": "Inspected",
+        "localizacao_pt": "Plataforma do Entroncamento"
+      },
+      {
+        "certificado": "CO-2026-003B",
+        "numero_fatura": "INV-2026-003",
+        "numero_bl": "CIMYIWU2026088",
+        "estado_declaracao": "Inspected",
+        "localizacao_pt": "Plataforma do Entroncamento"
+      },
+      {
+        "certificado": "CO-2026-004",
+        "numero_fatura": "INV-2026-004",
+        "numero_bl": "AWB78412345678",
+        "estado_declaracao": "Released",
+        "localizacao_pt": "Entregue ao consignatário"
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "dificuldade": "Complexa",
+    "responsavel": "Afonso Bitoque e David Rodrigues",
+    "titulo": "Valor, peso e incidentes por modo, só com certificado de origem válido",
+    "linhas": [
+      {
+        "modo": "aereo",
+        "expedicoes": 1,
+        "total_eur": 141050,
+        "total_kg": 860,
+        "incidentes": 0
+      },
+      {
+        "modo": "ferroviario",
+        "expedicoes": 1,
+        "total_eur": 122880,
+        "total_kg": 11000,
+        "incidentes": 1
+      },
+      {
+        "modo": "maritimo",
+        "expedicoes": 2,
+        "total_eur": 483920,
+        "total_kg": 17800,
+        "incidentes": 1
+      }
+    ]
+  }
+]

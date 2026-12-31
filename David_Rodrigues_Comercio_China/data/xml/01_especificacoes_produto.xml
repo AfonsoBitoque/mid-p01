@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<especificacoesProduto>
+  <especificacao sku="BAT-CELL-280">
+    <categoria>bateria</categoria>
+    <atributos>
+      <atributo nome="quimica">LFP</atributo>
+      <atributo nome="capacidade_ah">280</atributo>
+      <atributo nome="numero_un">3480</atributo>
+      </atributos>
+    </especificacao>
+  <especificacao sku="BYD-PACK-LFP">
+    <categoria>bateria</categoria>
+    <atributos>
+      <atributo nome="quimica">LFP</atributo>
+      <atributo nome="energia_kwh">64</atributo>
+      <atributo nome="numero_un">3480</atributo>
+      </atributos>
+    </especificacao>
+  <especificacao sku="TEX-TROUSER-M">
+    <categoria>textil</categoria>
+    <atributos>
+      <atributo nome="composicao">100% algodao</atributo>
+      <atributo nome="tamanho">M</atributo>
+      <atributo nome="oeko_tex">sim</atributo>
+      </atributos>
+    </especificacao>
+  <especificacao sku="DJI-MINI-4">
+    <categoria>eletronica</categoria>
+    <atributos>
+      <atributo nome="peso_g">249</atributo>
+      <atributo nome="camera_mp">48</atributo>
+      <atributo nome="litio">sim</atributo>
+      </atributos>
+    </especificacao>
+  <especificacao sku="VINHO-DOURO-DOC">
+    <categoria>vinho</categoria>
+    <atributos>
+      <atributo nome="colheita">2023</atributo>
+      <atributo nome="regiao">Douro</atributo>
+      <atributo nome="alcool_pct">13.5</atributo>
+      <atributo nome="garrafa_ml">750</atributo>
+      </atributos>
+    </especificacao>
+  </especificacoesProduto>

@@ -1,0 +1,20 @@
+[
+  {
+    "_id": "784-12345678",
+    "numero_awb": "784-12345678",
+    "numero_bl_integracao": "AWB78412345678",
+    "numero_contrato": "CN-2026-004",
+    "sentido": "entrada",
+    "eori_parte_pt": "PT500246810",
+    "nome_parte_pt": "Worten - Equipamentos para o Lar, S.A.",
+    "papel_parte_pt": "consignatario",
+    "eori_transitario": "PT504445556",
+    "aeroporto_origem": "CNPVG",
+    "aeroporto_destino": "PTLIS",
+    "voo": "TP864",
+    "data_chegada": "07/03/2026",
+    "peso_bruto_kg": 860,
+    "incoterm": "CIP",
+    "estado": "entregue"
+  }
+]

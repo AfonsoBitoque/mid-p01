@@ -1,0 +1,466 @@
+{
+  "operadores_logisticos": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "eori",
+        "nif",
+        "nome",
+        "tipo",
+        "oea",
+        "modos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string"
+        },
+        "eori": {
+          "bsonType": "string"
+        },
+        "nif": {
+          "bsonType": "string"
+        },
+        "nome": {
+          "bsonType": "string"
+        },
+        "tipo": {
+          "bsonType": "string",
+          "enum": [
+            "Transitário",
+            "Transportador rodoviário",
+            "Operador ferroviário",
+            "Handling aéreo"
+          ]
+        },
+        "oea": {
+          "bsonType": "bool"
+        },
+        "modos": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "string",
+            "enum": [
+              "maritimo",
+              "rodoviario",
+              "ferroviario",
+              "aereo"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "portos_terminais": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "unlocode",
+        "nome",
+        "tipo",
+        "autoridade"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string"
+        },
+        "unlocode": {
+          "bsonType": "string"
+        },
+        "nome": {
+          "bsonType": "string"
+        },
+        "tipo": {
+          "bsonType": "string",
+          "enum": [
+            "maritimo",
+            "ferroviario",
+            "aereo"
+          ]
+        },
+        "autoridade": {
+          "bsonType": "string"
+        },
+        "codigo_interno": {
+          "bsonType": "bool"
+        }
+      }
+    }
+  },
+  "escalas_navios": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "navio",
+        "imo",
+        "viagem",
+        "porto",
+        "sentido",
+        "eta",
+        "etd",
+        "numeros_bl"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string"
+        },
+        "navio": {
+          "bsonType": "string"
+        },
+        "imo": {
+          "bsonType": "string"
+        },
+        "viagem": {
+          "bsonType": "string"
+        },
+        "porto": {
+          "bsonType": "string"
+        },
+        "sentido": {
+          "bsonType": "string",
+          "enum": [
+            "entrada",
+            "saida"
+          ]
+        },
+        "eta": {
+          "bsonType": "string"
+        },
+        "etd": {
+          "bsonType": "string"
+        },
+        "numeros_bl": {
+          "bsonType": "array",
+          "items": {
+            "bsonType": "string"
+          }
+        }
+      }
+    }
+  },
+  "contentores": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "numero",
+        "tipo_iso",
+        "peso_carga_kg",
+        "porto",
+        "numero_bl",
+        "estado",
+        "escala_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string"
+        },
+        "numero": {
+          "bsonType": "string"
+        },
+        "tipo_iso": {
+          "bsonType": "string",
+          "enum": [
+            "45G1",
+            "22R1"
+          ]
+        },
+        "peso_carga_kg": {
+          "bsonType": "int"
+        },
+        "porto": {
+          "bsonType": "string"
+        },
+        "numero_bl": {
+          "bsonType": "string"
+        },
+        "estado": {
+          "bsonType": "string",
+          "enum": [
+            "descarregado",
+            "embarcado"
+          ]
+        },
+        "escala_id": {
+          "bsonType": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "conhecimentos_embarque": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "numero_bl",
+        "tipo_documento",
+        "sentido",
+        "numero_contrato",
+        "eori_parte_pt",
+        "nome_parte_pt",
+        "papel_parte_pt",
+        "eori_transitario",
+        "porto_carga",
+        "porto_descarga",
+        "data_emissao",
+        "incoterm"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string"
+        },
+        "numero_bl": {
+          "bsonType": "string"
+        },
+        "tipo_documento": {
+          "bsonType": "string",
+          "enum": [
+            "Master BL",
+            "CIM/SMGS"
+          ]
+        },
+        "sentido": {
+          "bsonType": "string",
+          "enum": [
+            "entrada",
+            "saida"
+          ]
+        },
+        "numero_contrato": {
+          "bsonType": "string"
+        },
+        "eori_parte_pt": {
+          "bsonType": "string"
+        },
+        "nome_parte_pt": {
+          "bsonType": "string"
+        },
+        "papel_parte_pt": {
+          "bsonType": "string",
+          "enum": [
+            "consignatario",
+            "expedidor"
+          ]
+        },
+        "eori_transitario": {
+          "bsonType": "string"
+        },
+        "porto_carga": {
+          "bsonType": "string"
+        },
+        "porto_descarga": {
+          "bsonType": "string"
+        },
+        "data_emissao": {
+          "bsonType": "string"
+        },
+        "incoterm": {
+          "bsonType": "string",
+          "enum": [
+            "FOB",
+            "CIF",
+            "CFR",
+            "CIP",
+            "EXW",
+            "FCA",
+            "DAP",
+            "DDP"
+          ]
+        }
+      }
+    }
+  },
+  "percursos_terrestres": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "numero_bl",
+        "numero_contentor",
+        "modo",
+        "origem",
+        "destino",
+        "eori_transportador",
+        "data",
+        "km"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string"
+        },
+        "numero_bl": {
+          "bsonType": "string"
+        },
+        "numero_contentor": {
+          "bsonType": "string"
+        },
+        "modo": {
+          "bsonType": "string",
+          "enum": [
+            "rodoviario",
+            "ferroviario"
+          ]
+        },
+        "origem": {
+          "bsonType": "string"
+        },
+        "destino": {
+          "bsonType": "string"
+        },
+        "eori_transportador": {
+          "bsonType": "string"
+        },
+        "data": {
+          "bsonType": "string"
+        },
+        "km": {
+          "bsonType": "int"
+        }
+      }
+    }
+  },
+  "armazens": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "nome",
+        "tipo",
+        "no",
+        "capacidade_teu"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string"
+        },
+        "nome": {
+          "bsonType": "string"
+        },
+        "tipo": {
+          "bsonType": "string",
+          "enum": [
+            "entreposto aduaneiro",
+            "armazém geral",
+            "terminal ferroviário",
+            "entreposto frigorífico"
+          ]
+        },
+        "no": {
+          "bsonType": "string"
+        },
+        "capacidade_teu": {
+          "bsonType": "int"
+        }
+      }
+    }
+  },
+  "cargas_aereas": {
+    "$jsonSchema": {
+      "bsonType": "object",
+      "required": [
+        "_id",
+        "numero_awb",
+        "numero_bl_integracao",
+        "numero_contrato",
+        "sentido",
+        "eori_parte_pt",
+        "nome_parte_pt",
+        "papel_parte_pt",
+        "eori_transitario",
+        "aeroporto_origem",
+        "aeroporto_destino",
+        "voo",
+        "data_chegada",
+        "peso_bruto_kg",
+        "incoterm",
+        "estado"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "_id": {
+          "bsonType": "string"
+        },
+        "numero_awb": {
+          "bsonType": "string"
+        },
+        "numero_bl_integracao": {
+          "bsonType": "string"
+        },
+        "numero_contrato": {
+          "bsonType": "string"
+        },
+        "sentido": {
+          "bsonType": "string",
+          "enum": [
+            "entrada",
+            "saida"
+          ]
+        },
+        "eori_parte_pt": {
+          "bsonType": "string"
+        },
+        "nome_parte_pt": {
+          "bsonType": "string"
+        },
+        "papel_parte_pt": {
+          "bsonType": "string",
+          "enum": [
+            "consignatario",
+            "expedidor"
+          ]
+        },
+        "eori_transitario": {
+          "bsonType": "string"
+        },
+        "aeroporto_origem": {
+          "bsonType": "string"
+        },
+        "aeroporto_destino": {
+          "bsonType": "string"
+        },
+        "voo": {
+          "bsonType": "string"
+        },
+        "data_chegada": {
+          "bsonType": "string"
+        },
+        "peso_bruto_kg": {
+          "bsonType": "int"
+        },
+        "incoterm": {
+          "bsonType": "string",
+          "enum": [
+            "FOB",
+            "CIF",
+            "CFR",
+            "CIP",
+            "EXW",
+            "FCA",
+            "DAP",
+            "DDP"
+          ]
+        },
+        "estado": {
+          "bsonType": "string",
+          "enum": [
+            "descarregado",
+            "embarcado",
+            "entregue"
+          ]
+        }
+      }
+    }
+  }
+}

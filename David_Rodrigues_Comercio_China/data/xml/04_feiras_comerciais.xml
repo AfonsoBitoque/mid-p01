@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feirasComerciais>
+  <feira nome="Canton Fair" edicao="135" ano="2024">
+    <participacao>
+      <uscc>91330782MA28K7P12X</uscc>
+      <contactoPt>Varziela Chinarte, Lda.</contactoPt>
+      <moeda>CNY</moeda>
+      <valorIndicativo>900000</valorIndicativo>
+      </participacao>
+    </feira>
+  <feira nome="CIIE" edicao="8" ano="2025">
+    <participacao>
+      <uscc>9144030071526726XG</uscc>
+      <contactoPt>Worten - Equipamentos para o Lar, S.A.</contactoPt>
+      <moeda>USD</moeda>
+      <valorIndicativo>150000</valorIndicativo>
+      </participacao>
+    </feira>
+  </feirasComerciais>

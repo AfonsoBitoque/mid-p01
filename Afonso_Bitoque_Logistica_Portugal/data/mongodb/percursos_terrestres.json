@@ -1,0 +1,57 @@
+[
+  {
+    "_id": "PER-001",
+    "numero_bl": "COSU6123457",
+    "numero_contentor": "CSNU1234567",
+    "modo": "rodoviario",
+    "origem": "PTSIE",
+    "destino": "ARM-ZILS-01",
+    "eori_transportador": "PT502223334",
+    "data": "15/03/2026",
+    "km": 12
+  },
+  {
+    "_id": "PER-002",
+    "numero_bl": "COSU7700011",
+    "numero_contentor": "BMOU1111001",
+    "modo": "rodoviario",
+    "origem": "PTLEI",
+    "destino": "ARM-GAIA-01",
+    "eori_transportador": "PT502223334",
+    "data": "20/03/2026",
+    "km": 22
+  },
+  {
+    "_id": "PER-003",
+    "numero_bl": "COSU7700011",
+    "numero_contentor": "BMOU1111002",
+    "modo": "rodoviario",
+    "origem": "PTLEI",
+    "destino": "ARM-GAIA-01",
+    "eori_transportador": "PT502223334",
+    "data": "20/03/2026",
+    "km": 22
+  },
+  {
+    "_id": "PER-004",
+    "numero_bl": "CIMYIWU2026088",
+    "numero_contentor": "TCKU9988776",
+    "modo": "ferroviario",
+    "origem": "PTVFS",
+    "destino": "ARM-ENT-01",
+    "eori_transportador": "PT503334445",
+    "data": "16/03/2026",
+    "km": 280
+  },
+  {
+    "_id": "PER-005",
+    "numero_bl": "MEDU4455667",
+    "numero_contentor": "MSCU4455661",
+    "modo": "rodoviario",
+    "origem": "ARM-GAIA-02",
+    "destino": "PTLEI",
+    "eori_transportador": "PT505556667",
+    "data": "07/03/2026",
+    "km": 15
+  }
+]

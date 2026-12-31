@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "PTSIE",
+    "unlocode": "PTSIE",
+    "nome": "Porto de Sines",
+    "tipo": "maritimo",
+    "autoridade": "APS"
+  },
+  {
+    "_id": "PTLEI",
+    "unlocode": "PTLEI",
+    "nome": "Porto de Leixões",
+    "tipo": "maritimo",
+    "autoridade": "APDL"
+  },
+  {
+    "_id": "PTSET",
+    "unlocode": "PTSET",
+    "nome": "Porto de Setúbal",
+    "tipo": "maritimo",
+    "autoridade": "APSS"
+  },
+  {
+    "_id": "PTENT",
+    "unlocode": "PTENT",
+    "nome": "Terminal Ferroviário do Entroncamento",
+    "tipo": "ferroviario",
+    "autoridade": "Infraestruturas de Portugal",
+    "codigo_interno": true
+  },
+  {
+    "_id": "PTLIS",
+    "unlocode": "PTLIS",
+    "nome": "Aeroporto Humberto Delgado",
+    "tipo": "aereo",
+    "autoridade": "ANA"
+  }
+]

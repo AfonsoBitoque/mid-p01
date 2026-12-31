@@ -1,0 +1,62 @@
+[
+  {
+    "_id": "COSU6123457",
+    "numero_bl": "COSU6123457",
+    "tipo_documento": "Master BL",
+    "sentido": "entrada",
+    "numero_contrato": "CN-2026-001",
+    "eori_parte_pt": "PT517890123",
+    "nome_parte_pt": "CALB Portugal, S.A.",
+    "papel_parte_pt": "consignatario",
+    "eori_transitario": "PT501112223",
+    "porto_carga": "CNSHA",
+    "porto_descarga": "PTSIE",
+    "data_emissao": "20/02/2026",
+    "incoterm": "FOB"
+  },
+  {
+    "_id": "COSU7700011",
+    "numero_bl": "COSU7700011",
+    "tipo_documento": "Master BL",
+    "sentido": "entrada",
+    "numero_contrato": "CN-2026-002",
+    "eori_parte_pt": "PT500234567",
+    "nome_parte_pt": "Salvador Caetano Auto, S.A.",
+    "papel_parte_pt": "consignatario",
+    "eori_transitario": "PT501112223",
+    "porto_carga": "CNNGB",
+    "porto_descarga": "PTLEI",
+    "data_emissao": "22/02/2026",
+    "incoterm": "CIF"
+  },
+  {
+    "_id": "CIMYIWU2026088",
+    "numero_bl": "CIMYIWU2026088",
+    "tipo_documento": "CIM/SMGS",
+    "sentido": "entrada",
+    "numero_contrato": "CN-2026-003",
+    "eori_parte_pt": "PT504998877",
+    "nome_parte_pt": "Varziela Chinarte, Lda.",
+    "papel_parte_pt": "consignatario",
+    "eori_transitario": "PT503334445",
+    "porto_carga": "CNYIU",
+    "porto_descarga": "PTENT",
+    "data_emissao": "28/02/2026",
+    "incoterm": "FCA"
+  },
+  {
+    "_id": "MEDU4455667",
+    "numero_bl": "MEDU4455667",
+    "tipo_documento": "Master BL",
+    "sentido": "saida",
+    "numero_contrato": "CN-2026-005",
+    "eori_parte_pt": "PT509998887",
+    "nome_parte_pt": "Douro Wine Export, Lda.",
+    "papel_parte_pt": "expedidor",
+    "eori_transitario": "PT505556667",
+    "porto_carga": "PTLEI",
+    "porto_descarga": "CNSHA",
+    "data_emissao": "01/03/2026",
+    "incoterm": "CIF"
+  }
+]

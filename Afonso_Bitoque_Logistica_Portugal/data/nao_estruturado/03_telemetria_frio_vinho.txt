@@ -1,0 +1,11 @@
+REGISTO DE TELEMETRIA — CADEIA DE FRIO
+
+Entreposto frigorífico de Leixões (PTLEI), 08/03/2026.
+
+Contentor reefer MSCU4455661, conhecimento MEDU4455667, carga de vinho do Douro.
+Leituras de temperatura ao longo do dia: 04:00 4.1 C; 08:00 4.0 C; 12:00 9.2 C;
+16:00 5.0 C. O pico das 12:00 ultrapassou o limite de 6 C durante a estadia
+no cais, antes da saída do navio MSC DOURO. A temperatura foi reposta no
+mesmo turno e a carga seguiu para embarque.
+
+Gravidade: media

@@ -1,0 +1,30 @@
+[
+  {
+    "_id": "ARM-ZILS-01",
+    "nome": "Armazém ZILS Sines",
+    "tipo": "entreposto aduaneiro",
+    "no": "PTSIE",
+    "capacidade_teu": 800
+  },
+  {
+    "_id": "ARM-GAIA-01",
+    "nome": "Plataforma Logística de Gaia",
+    "tipo": "armazém geral",
+    "no": "PTLEI",
+    "capacidade_teu": 400
+  },
+  {
+    "_id": "ARM-ENT-01",
+    "nome": "Plataforma do Entroncamento",
+    "tipo": "terminal ferroviário",
+    "no": "PTENT",
+    "capacidade_teu": 200
+  },
+  {
+    "_id": "ARM-GAIA-02",
+    "nome": "Entreposto frigorífico de Leixões",
+    "tipo": "entreposto frigorífico",
+    "no": "PTLEI",
+    "capacidade_teu": 150
+  }
+]

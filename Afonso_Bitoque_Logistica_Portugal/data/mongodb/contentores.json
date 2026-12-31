@@ -1,0 +1,52 @@
+[
+  {
+    "_id": "CSNU1234567",
+    "numero": "CSNU1234567",
+    "tipo_iso": "45G1",
+    "peso_carga_kg": 1800,
+    "porto": "PTSIE",
+    "numero_bl": "COSU6123457",
+    "estado": "descarregado",
+    "escala_id": "ESC-014"
+  },
+  {
+    "_id": "BMOU1111001",
+    "numero": "BMOU1111001",
+    "tipo_iso": "45G1",
+    "peso_carga_kg": 8000,
+    "porto": "PTLEI",
+    "numero_bl": "COSU7700011",
+    "estado": "descarregado",
+    "escala_id": "ESC-021"
+  },
+  {
+    "_id": "BMOU1111002",
+    "numero": "BMOU1111002",
+    "tipo_iso": "45G1",
+    "peso_carga_kg": 8000,
+    "porto": "PTLEI",
+    "numero_bl": "COSU7700011",
+    "estado": "descarregado",
+    "escala_id": "ESC-021"
+  },
+  {
+    "_id": "TCKU9988776",
+    "numero": "TCKU9988776",
+    "tipo_iso": "45G1",
+    "peso_carga_kg": 11000,
+    "porto": "PTENT",
+    "numero_bl": "CIMYIWU2026088",
+    "estado": "descarregado",
+    "escala_id": null
+  },
+  {
+    "_id": "MSCU4455661",
+    "numero": "MSCU4455661",
+    "tipo_iso": "22R1",
+    "peso_carga_kg": 7200,
+    "porto": "PTLEI",
+    "numero_bl": "MEDU4455667",
+    "estado": "embarcado",
+    "escala_id": "ESC-030"
+  }
+]

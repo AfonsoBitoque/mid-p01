@@ -1,0 +1,58 @@
+[
+  {
+    "_id": "OP-LOG-01",
+    "eori": "PT501112223",
+    "nif": "501112223",
+    "nome": "Transinsular - Transportes Marítimos, S.A.",
+    "tipo": "Transitário",
+    "oea": true,
+    "modos": [
+      "maritimo"
+    ]
+  },
+  {
+    "_id": "OP-LOG-02",
+    "eori": "PT502223334",
+    "nif": "502223334",
+    "nome": "Luís Simões Logística Integrada, S.A.",
+    "tipo": "Transportador rodoviário",
+    "oea": true,
+    "modos": [
+      "rodoviario"
+    ]
+  },
+  {
+    "_id": "OP-LOG-03",
+    "eori": "PT503334445",
+    "nif": "503334445",
+    "nome": "Medway - Operador Ferroviário de Mercadorias, S.A.",
+    "tipo": "Operador ferroviário",
+    "oea": true,
+    "modos": [
+      "ferroviario"
+    ]
+  },
+  {
+    "_id": "OP-LOG-04",
+    "eori": "PT504445556",
+    "nif": "504445556",
+    "nome": "Portway - Handling de Portugal, S.A.",
+    "tipo": "Handling aéreo",
+    "oea": false,
+    "modos": [
+      "aereo"
+    ]
+  },
+  {
+    "_id": "OP-LOG-05",
+    "eori": "PT505556667",
+    "nif": "505556667",
+    "nome": "Rangel Invest, S.A.",
+    "tipo": "Transitário",
+    "oea": true,
+    "modos": [
+      "maritimo",
+      "rodoviario"
+    ]
+  }
+]

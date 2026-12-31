@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<creditosDocumentarios>
+  <credito numero="LC-2026-001">
+    <numeroContrato>CN-2026-001</numeroContrato>
+    <moeda>USD</moeda>
+    <montante>186000.00</montante>
+    <norma>UCP 600</norma>
+    <documentosExigidos>
+      <documento>Fatura comercial</documento>
+      <documento>Documento de transporte</documento>
+      <documento>Certificado de origem</documento>
+      </documentosExigidos>
+    </credito>
+  <credito numero="LC-2026-002">
+    <numeroContrato>CN-2026-002</numeroContrato>
+    <moeda>USD</moeda>
+    <montante>340000.00</montante>
+    <norma>UCP 600</norma>
+    <documentosExigidos>
+      <documento>Fatura comercial</documento>
+      <documento>Documento de transporte</documento>
+      <documento>Certificado de origem</documento>
+      </documentosExigidos>
+    </credito>
+  <credito numero="LC-2026-004">
+    <numeroContrato>CN-2026-004</numeroContrato>
+    <moeda>USD</moeda>
+    <montante>155000.00</montante>
+    <norma>UCP 600</norma>
+    <documentosExigidos>
+      <documento>Fatura comercial</documento>
+      <documento>Documento de transporte</documento>
+      <documento>Certificado de origem</documento>
+      </documentosExigidos>
+    </credito>
+  </creditosDocumentarios>
